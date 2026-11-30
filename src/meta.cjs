@@ -54,6 +54,7 @@ module.exports = [
   ['snowfall','Snowfall','nature',1,['#ffffff','#0b1220'],['#6b8bb0','#f4f7fb'],'New','snow winter flakes christmas','Three layers of snow drifting at different depths. Flakes swirl away from the cursor.'],
   ['lanterns','Sky lanterns','nature',1,['#ffb35c','#0c0812'],['#e07b12','#fffaf3'],'New','festival lights night glow','Paper lanterns rising and flickering into the night. They drift aside as the cursor passes.'],
   ['bubbles','Bubbles','nature',1,['#8fe3ff','#05121a'],['#0e8fbd','#f3fbff'],'New','soap water float pop','Soap bubbles rise and wobble. Click a bubble to pop it.'],
+  ['windFarm','Wind farm','nature',1,['#d9d4d6','#0d1014'],['#7d8590','#eef2f5'],'New','wind turbine energy sea offshore clean','Offshore turbines turning over a calm sea, fading into the haze. Move the cursor right for stronger wind.'],
   ['sunburst','Sunburst','nature',1,['#ffc86b','#140b02'],['#e08a00','#fffaf0'],'New','rays sun light retro','Slowly turning rays of light breathing out from a rising sun.'],
   ['colorDrift','Color drift','gradients',1,['#ff8a65','#120806'],['#ff8a65','#fff6f2'],'','gradient blobs soft pastel','Five soft colour blobs drifting and blending. One blob follows the cursor.'],
   ['lavaLamp','Lava lamp','gradients',1,['#5ee6a8','#0b0f0e'],['#0f9d63','#ffffff'],'','metaballs blobs goo','Lava-lamp blobs that merge and split. The cursor becomes one more blob.'],

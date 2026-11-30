@@ -130,6 +130,137 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .panel pre{max-height:260px;font-size:12px}
 .panel .cta{margin-top:2px}
 @media(max-width:1000px){.studio{grid-template-columns:minmax(0,1fr)}.stage-col,.panel{position:static}.studio .hero{height:min(60vh,480px)}.panel{max-height:none}}
+.topnav{display:flex;gap:2px;margin-right:6px}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:30px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover,.topnav a[aria-current=page]{background:var(--soft)}
+body:not([data-view=home]) .cats{display:none}
+.about-hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(640px,calc(100vh - 140px));border-radius:28px;overflow:hidden;background:#0d1014;border:1px solid var(--line)}
+.about-scene{position:relative;min-height:360px}
+.about-hero::after{content:"";position:absolute;inset:0 auto 0 0;width:52%;background:linear-gradient(90deg,#0d1014 55%,rgba(13,16,20,0));pointer-events:none;z-index:1}
+.about-me{position:relative;z-index:2;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px;color:#f3eef0}
+.about-photo{position:relative;margin:0;width:clamp(120px,14vw,168px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#ff385c,#5a1f2b);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-photo .ini{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:44px;font-weight:800}
+.about-me h1{font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.035em;margin:0;color:#fff}
+.about-bio{margin:0;font-size:17px;line-height:1.6;color:#b9b0b4;max-width:44ch}
+@media(max-width:900px){.about-hero{grid-template-columns:minmax(0,1fr)}.about-hero::after{display:none}.about-scene{order:-1;min-height:300px}}
+.about-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--soft)}
+.about-cta a.primary{background:var(--accent);border-color:transparent;color:#fff}
+.mcpsec{padding-top:clamp(40px,6vw,88px);scroll-margin-top:150px}
+.cmdrow{align-items:flex-start}
+.cmdrow .btn{background:var(--accent);color:#fff;border-color:transparent;min-height:44px;padding:0 16px}
+.mcp-panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
+.mcp-left{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+.mcp-left h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.08;margin:0}
+.mcp-left .lede{font-size:16px;margin:0}
+.edlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.edlist .editor{min-height:52px;padding:8px 10px;font-size:14px;background:transparent}
+.edlist .editor img,.edlist .editor .mono{width:28px;height:28px;border-radius:8px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.step b{display:block;font-size:15px;margin:3px 0 8px}
+.cmdrow{display:flex;gap:8px;align-items:stretch}
+.cmdrow pre{flex:1;min-width:0;margin:0;max-height:none;font-size:12.5px;white-space:pre-wrap;word-break:break-all}
+.mcp-right{position:relative;background:radial-gradient(120% 90% at 100% 0%,rgba(255,56,92,.16),transparent 60%),var(--code);padding:clamp(16px,2.4vw,32px);display:flex}
+.term{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:rgba(10,8,12,.72);overflow:hidden;min-height:420px}
+.term-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.term-bar .live{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.term-bar button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:12px;min-height:32px}
+.term-body{padding:18px;font:13.5px/1.65 ui-monospace,Menlo,monospace;color:#e9e3e6;display:flex;flex-direction:column;gap:14px}
+.tl{opacity:0;transform:translateY(6px);animation:msgIn .35s ease-out forwards}
+.tl.you{color:#fff}.tl.you::before{content:"› ";color:var(--accent)}
+.tl.call{color:#cbbfc4}.tl.call b{color:#ff8fa3;font-weight:600}
+.tl.call::before{content:"● ";color:#3ddc84}
+.tl .sub{display:block;color:#8f858a;padding-left:18px}
+.tl.done::before{content:"● ";color:#fff}
+.mcp-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px}
+.mcp-foot .endpoint{margin:0;max-width:none}
+@media(max-width:960px){.mcp-panel{grid-template-columns:minmax(0,1fr)}.mcp-left{border-right:0;border-bottom:1px solid var(--line)}.mcp-foot{grid-template-columns:minmax(0,1fr)}.term{min-height:340px}}
+@media(max-width:420px){.edlist{grid-template-columns:1fr}}
+.faq{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.faq h2{font-size:clamp(26px,3vw,36px);margin:0;letter-spacing:-.02em}
+.faq-list details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq-list summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:16px 36px 16px 0;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;font-weight:400;color:var(--muted);transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq-list p{margin:0 0 18px;color:var(--muted);max-width:64ch}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr)}}
+.follow h3{font-size:14px;margin:0 0 12px;color:var(--muted)}
+.flink{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:10px 0;color:var(--ink);text-decoration:none}
+.flink .ic{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px}
+.flink .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.flink b{display:block;font-size:16px}
+.flink small{color:var(--muted);font-size:14px}
+.flink .go{color:var(--muted);transition:transform .2s}
+.flink:hover .ic{border-color:var(--accent);color:var(--accent)}
+.flink:hover .go{transform:translate(2px,-2px);color:var(--ink)}
+.hello{position:fixed;left:24px;bottom:24px;z-index:80;width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:helloIn .35s ease-out}
+@keyframes helloIn{from{opacity:0;transform:translateY(16px)}}
+.hello-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:24px;border-radius:50%}
+.hello-x:hover{background:var(--soft);color:var(--ink)}
+.hello-art{position:relative;width:72px;height:72px;border-radius:18px;overflow:hidden;background:#17121b}
+.hello h3{margin:14px 0 6px;font-size:19px}
+.hello p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.hello-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hello-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;text-align:center;padding:0 10px}
+.hello-main{background:var(--accent);color:#fff}
+.hello-alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hello{animation:none}}
+.page{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,6vw,80px)}
+.page h1{font-size:clamp(34px,4.6vw,60px);line-height:1.03;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.page h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin:0 0 14px}
+.lede{color:var(--muted);font-size:18px;max-width:58ch;margin:16px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.psec{padding-top:clamp(36px,5vw,64px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.endpoint{display:flex;gap:8px;margin-top:22px;max-width:560px}
+.endpoint code{flex:1;min-width:0;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:14px/1.4 ui-monospace,Menlo,monospace;white-space:nowrap;overflow-x:auto}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:340px}
+.msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:15px;opacity:0;transform:translateY(8px);animation:msgIn .4s ease-out forwards}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.tool{align-self:flex-start;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);background:none;border:1px dashed var(--line)}
+.msg pre{margin:8px 0 0;max-height:none;font-size:12px}
+@keyframes msgIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}}
+.editors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.editor{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:56px;text-align:left}
+.editor .mono{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,56,92,.14);color:var(--accent);flex:none}
+.editor[aria-pressed=true]{border-color:var(--accent);background:rgba(255,56,92,.1)}
+.setup{margin-top:14px}
+.setup pre{max-height:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.tools h3{font:700 16px/1.3 ui-monospace,Menlo,monospace;margin:0 0 8px;color:var(--accent)}
+.tools p{margin:0;color:var(--muted)}
+.prompts{display:flex;flex-wrap:wrap;gap:10px}
+.prompt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:15px;min-height:44px;cursor:pointer;text-align:left}
+.prompt:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat b{display:block;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1}
+.stat span{color:var(--muted);font-size:15px}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#ff385c,#5a1f2b)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .ini{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:72px;font-weight:800}
+.portrait figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(15,12,18,.72);backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
+.portrait figcaption b{display:block;font-size:16px}
+.prose{max-width:68ch;font-size:17px;line-height:1.7}
+.prose p{margin:0 0 18px}.prose h3{font-size:21px;margin:28px 0 10px}.prose ol,.prose ul{padding-left:22px;margin:0 0 18px}.prose li{margin:6px 0}
+.prose code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+.prose a{color:var(--accent)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.post-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.post-card .pc-art{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#17121b}
+.post-card b{font-size:19px;margin:14px 0 6px;letter-spacing:-.01em}
+.post-card span{color:var(--muted);font-size:14px}
+.post-card:hover b{text-decoration:underline}
+.post-head{max-width:68ch}
+.post-head .meta-line{color:var(--muted);margin-top:12px}
+.post-art{position:relative;aspect-ratio:21/9;border-radius:22px;overflow:hidden;margin:28px 0 32px;background:#17121b}
+.crumb{display:inline-flex;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;margin-bottom:18px;min-height:44px;align-items:center}
+.crumb:hover{color:var(--ink)}
+@media(max-width:744px){.topnav a{padding:8px 8px;font-size:14px}}
 .tophero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);text-align:center}
 .hero-bg{position:absolute;inset:0}
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 75% at 50% 50%,var(--bg) 40%,transparent 100%);pointer-events:none}
@@ -217,35 +348,113 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 @media(max-width:900px){.cols{grid-template-columns:1fr}.book{position:static;order:-1}}
 @media(max-width:744px){.bar .seg{display:none}.top{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}.right .hide{display:none}.logo{flex:1}.right{flex:none}.search{order:3;width:100%;padding-left:18px}}
 @media(prefers-reduced-motion:reduce){.toast,.heart svg{transition:none}}
+
+/* UI8-style header + hero */
+header{background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s,backdrop-filter .25s}
+header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.top{height:72px;gap:8px;justify-content:flex-start}
+.top .logo{margin-right:22px;flex:none}
+.topnav{display:flex;align-items:center;gap:2px;margin:0}
+.topnav a{color:color-mix(in srgb,var(--ink) 78%,transparent);font-weight:500;font-size:16px}
+.topnav a:hover,.topnav a[aria-current=page]{color:var(--ink);background:transparent}
+.topnav .tag{font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:rgba(255,56,92,.16);color:var(--accent);margin-left:6px}
+.search{width:44px;height:44px;padding:0;border:0;box-shadow:none;background:transparent;border-radius:999px;transition:width .3s ease,background .2s;overflow:hidden;cursor:pointer;margin-left:4px}
+.search .go{background:transparent;width:44px;height:44px}
+.search .go svg{stroke:var(--ink)}
+.search input{width:0;padding:0;font-size:15px;color:var(--ink)}
+.search:focus-within,.search.has{width:240px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.search:focus-within input,.search.has input{width:auto;padding-right:14px}
+.right{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px}
+.hlink{color:color-mix(in srgb,var(--ink) 78%,transparent);text-decoration:none;font-weight:500;font-size:16px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.hlink:hover{color:var(--ink)}
+.tophero{margin-top:-73px;border-bottom:0;padding-top:73px}
+.hero-bg::after{background:radial-gradient(ellipse 34% 40% at 50% 46%,color-mix(in srgb,var(--bg) 88%,transparent) 30%,transparent 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+.hero-center{position:relative;padding-top:clamp(70px,11vw,150px);padding-bottom:clamp(40px,5vw,64px);display:flex;flex-direction:column;align-items:center}
+.tophero h1{font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.04em;font-weight:600;max-width:22ch;text-wrap:balance}
+.tophero p{font-size:clamp(16px,1.5vw,20px);margin-top:20px;max-width:56ch}
+.tophero .cats{margin-top:clamp(32px,4vw,52px);gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line),0 0 0 1px rgba(255,56,92,.12),0 20px 50px rgba(0,0,0,.35);max-width:100%}
+.tophero .cat{flex-direction:row;gap:8px;padding:0 18px;min-height:48px;border:0;border-radius:999px;font-size:15px;font-weight:500;opacity:1;color:var(--muted);margin:0}
+.tophero .cat svg{width:18px;height:18px}
+.tophero .cat:hover{color:var(--ink);background:var(--soft)}
+.tophero .cat[aria-pressed=true]{color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 12%,transparent),color-mix(in srgb,var(--ink) 5%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),0 4px 14px rgba(0,0,0,.35)}
+@media(max-width:860px){.topnav a[data-nav=home]{display:none}.topnav a{padding:8px 8px}.topnav .tag{display:none}.hlink{display:none}.tophero .cats{border-radius:22px;justify-content:flex-start}}
+@media(max-width:520px){.top{flex-wrap:nowrap!important;height:64px!important}.top .logo span{display:none}.top .logo{margin-right:6px}.search{order:0}.search:focus-within,.search.has{width:132px}}
+
+/* MCP section, UI8-style */
+.mx-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.mx-head h2{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.04em;line-height:1.04;font-weight:600;margin:0;text-wrap:balance}
+.mx-head>p{color:var(--muted);font-size:clamp(16px,1.5vw,20px);max-width:54ch;margin:18px 0 0;text-wrap:balance}
+.mx-pill{display:flex;gap:4px;padding:6px;border-radius:999px;margin-top:32px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mx-pill .editor{background:transparent;border:0;border-radius:999px;min-height:48px;padding:0 12px;gap:8px;font-weight:600;font-size:15px;color:var(--muted);flex:none}
+.mx-pill .editor .nm{display:none}
+.mx-pill .editor[aria-pressed=true]{background:var(--soft);color:var(--ink);padding:0 16px 0 10px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+.mx-pill .editor[aria-pressed=true] .nm{display:inline}
+.mx-pill .editor img,.mx-pill .editor .mono{width:28px;height:28px;border-radius:8px}
+.mx-code{width:min(720px,100%);margin-top:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.mx-where{font-size:13px;color:var(--muted);margin:0 0 8px 4px}
+.mx-demo{margin-top:clamp(48px,6vw,80px)}
+.mx-ask{display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;max-width:1080px;margin:0 auto}
+.bubble{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:16px 20px;font-size:clamp(15px,1.4vw,18px);max-width:620px}
+.avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(160deg,#ff385c,#5a1f2b);color:#fff}
+.mx-used{max-width:1080px;margin:18px auto 14px;color:var(--muted)}
+.mx-used summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;font-size:16px;min-height:44px;list-style:none}
+.mx-used summary::-webkit-details-marker{display:none}
+.mx-used summary::after{content:"⌄";margin-left:-4px;transition:transform .2s}
+.mx-used[open] summary::after{transform:rotate(180deg)}
+.mxlogo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
+.mxlogo svg{width:20px;height:20px}
+.mx-used pre{margin:8px 0 0;font-size:12.5px;white-space:pre-wrap}
+.mx-stage{position:relative;max-width:1080px;margin:0 auto}
+.browser{border-radius:22px;padding:8px;background:color-mix(in srgb,var(--ink) 92%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bbar{display:flex;align-items:center;gap:6px;padding:4px 8px 10px}
+.bbar i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.bbar span{margin:0 auto;font-size:12px;color:color-mix(in srgb,var(--bg) 70%,transparent);transform:translateX(-24px)}
+.site{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--sbg);color:var(--sink);font-family:inherit}
+.site.in .site-hero,.site.in .site-nav{animation:siteIn .5s ease-out both}
+@keyframes siteIn{from{opacity:0;transform:translateY(8px)}}
+.site-bg{position:absolute;inset:0}
+.site-nav{position:relative;display:flex;align-items:center;gap:clamp(10px,2.4vw,32px);padding:clamp(12px,2.2vw,26px) clamp(14px,3.4vw,44px);font-size:clamp(10px,1.1vw,14px)}
+.site-nav b{font-size:clamp(13px,1.5vw,19px)}
+.site-nav #dLinks{display:flex;gap:clamp(10px,2vw,26px);margin-left:auto;opacity:.75}
+.site-nav em,.site-btns em{font-style:normal;font-weight:700;background:var(--sacc);color:var(--sbg);border-radius:999px;padding:.6em 1.2em}
+.site-hero{position:relative;padding:clamp(18px,6vw,84px) clamp(14px,3.4vw,44px) 0;max-width:62%}
+.site-hero h3{margin:0;font-size:clamp(22px,4.6vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.site-hero p{margin:clamp(8px,1.4vw,18px) 0 0;opacity:.72;font-size:clamp(10px,1.3vw,17px);max-width:40ch}
+.site-btns{display:flex;align-items:center;gap:16px;margin-top:clamp(10px,2vw,26px);font-size:clamp(10px,1.1vw,14px)}
+.site-btns u{text-decoration:none;opacity:.8}
+.mx-nav{position:absolute;top:50%;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:26px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translateY(-50%)}
+.mx-nav.prev{left:-24px}.mx-nav.next{right:-24px}
+.mx-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.mx-dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center}
+.mx-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mx-dots button[aria-current=true]::before{background:var(--accent);width:22px;border-radius:999px}
+.mcpsec .mcp-foot{max-width:1080px;margin:28px auto 0}
+@media(max-width:1180px){.mx-nav.prev{left:6px}.mx-nav.next{right:6px}}
+@media(max-width:640px){.site{aspect-ratio:4/5}.site-hero{max-width:100%}.site-nav #dLinks{display:none}.site-nav em{margin-left:auto}.mx-nav{width:40px;height:40px;font-size:22px}.avatar{display:none}}
+.site-foot{position:relative;overflow:hidden}
+.site-foot>*:not(.foot-bg){position:relative;z-index:1}
+.foot-bg{position:absolute;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%);pointer-events:none}
 </style>
 </head>
 <body>
-<header>
+<header id="hdr">
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#" aria-label="Motionverse home"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg><span>motionverse</span></a>
-      <label class="search"><input id="q" type="search" placeholder="Search effects — galaxy, grid, text…" aria-label="Search effects"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></label>
-      <div class="right"><div class="seg" role="group" aria-label="Theme"><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div><button class="pill hide" id="favBtn" aria-pressed="false">♡ Saved</button><a class="pill" href="#install" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Install</a></div>
+      <nav class="topnav" aria-label="Pages"><a href="#browse" data-nav="home">Browse</a><a href="#mcp" data-nav="mcp">MCP <span class="tag">AI</span></a><a href="#blog" data-nav="blog">Blog</a><a href="#about" data-nav="about">About</a></nav>
+      <label class="search" id="searchBox"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" placeholder="Search effects" aria-label="Search effects"></label>
+      <div class="right"><div class="seg" role="group" aria-label="Theme"><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div><a class="hlink" href="__GITHUB__" target="_blank" rel="noopener">GitHub</a><button class="pill hide" id="favBtn" aria-pressed="false">♡ Saved</button></div>
     </div>
-    <nav class="cats" id="cats" aria-label="Categories"></nav>
   </div>
 </header>
 
+<div id="v-home" class="view">
 <section class="tophero" aria-labelledby="heroTitle">
   <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <h1 id="heroTitle">All the cool web animations, in one place</h1>
-      <p>__N__ living backgrounds you can paste into any site. Free and open source, with zero dependencies, for HTML, React, Next.js, Vue, Svelte and Angular.</p>
-      <div class="cta-row"><a class="btn-main" href="#browse">Browse effects</a><a class="btn-ghost" href="__GITHUB__" target="_blank" rel="noopener">View on GitHub</a></div>
-    </div>
-    <div class="mcp-card">
-      <div class="mcp-head"><span class="mcp-badge">MCP</span><span>Your AI editor can add any effect for you. Pick yours:</span></div>
-      <div class="net" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50.0" y2="14.0" style="--d:0.00s"/><line x1="50" y1="50" x2="82.9" y2="32.0" style="--d:0.45s"/><line x1="50" y1="50" x2="82.9" y2="68.0" style="--d:0.90s"/><line x1="50" y1="50" x2="50.0" y2="86.0" style="--d:1.35s"/><line x1="50" y1="50" x2="17.1" y2="68.0" style="--d:1.80s"/><line x1="50" y1="50" x2="17.1" y2="32.0" style="--d:2.25s"/></svg><div class="hub"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg></div><button class="tool" data-tool="claude" aria-pressed="true" style="left:50.0%;top:14.0%;--d:0.00s"><img src="icons/claude.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">C</span>Claude Code</button><button class="tool" data-tool="cursor" aria-pressed="false" style="left:82.9%;top:32.0%;--d:0.45s"><img src="icons/cursor.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">Cu</span>Cursor</button><button class="tool" data-tool="codex" aria-pressed="false" style="left:82.9%;top:68.0%;--d:0.90s"><img src="icons/codex.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">Cx</span>Codex</button><button class="tool" data-tool="windsurf" aria-pressed="false" style="left:50.0%;top:86.0%;--d:1.35s"><img src="icons/windsurf.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">W</span>Windsurf</button><button class="tool" data-tool="vscode" aria-pressed="false" style="left:17.1%;top:68.0%;--d:1.80s"><img src="icons/vscode.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">VS</span>VS Code</button><button class="tool" data-tool="gemini" aria-pressed="false" style="left:17.1%;top:32.0%;--d:2.25s"><img src="icons/gemini.svg" alt="" hidden onload="this.hidden=false;this.nextElementSibling.remove()"><span class="mono">G</span>Gemini CLI</button></div>
-      <div class="mcp-where" id="mcpWhere">Run in your terminal</div>
-      <div class="mcp-row"><code id="mcpCmd">claude mcp add --transport http motionverse __SITE__/mcp</code><button class="mcp-copy" id="mcpCopy">Copy</button></div>
-      <div class="mcp-foot">Then ask: “Add the train background from Motionverse to my hero.”</div>
-    </div>
+  <div class="hero-center wrap">
+    <h1 id="heroTitle">__N__ animated backgrounds to bring your site to life.</h1>
+    <p>Free and open source. Copy the code for any stack, or let your AI editor add them for you.</p>
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
   </div>
 </section>
 <main class="wrap" id="browse">
@@ -253,48 +462,23 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   <section class="grid" id="grid" aria-label="Effects"></section>
 </main>
 
-<section class="band" id="install">
-  <div class="wrap">
-    <h2>Use it in any stack</h2>
-    <p class="sub">Each effect is one plain JavaScript function: it adds a canvas to an element and returns <code>destroy()</code>. Every listing gives you ready-to-paste code for your stack. Nothing to install.</p>
-    <div class="fw">
-      <div>HTML / CSS / JS<small>One paste, no build step</small></div>
-      <div>React<small>Component file</small></div>
-      <div>Next.js<small>'use client' component</small></div>
-      <div>Vue 3<small>Single-file component</small></div>
-      <div>Svelte<small>Component file</small></div>
-      <div>Angular &amp; others<small>Web component tag</small></div>
-      <div>Webflow, Framer, WordPress<small>Embed or custom code block</small></div>
-      <div>npm<small>After the package is published</small></div>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>Add from Claude Code, Cursor or Codex</h3><p>The library ships its own MCP server. Ask your AI editor for an effect in plain words, and it gets the right code for your framework.</p>
-<pre>claude mcp add --transport http motionverse __SITE__/mcp</pre></div>
-      <div class="step"><h3>Or through the shadcn MCP</h3><p>Every effect is also a shadcn registry item, so the shadcn CLI and MCP can install it into a React or Next.js project.</p>
-<pre>npx shadcn@latest add __SITE__/r/black-hole.json</pre></div>
-      <div class="step"><h3>Open source, MIT</h3><p>Use it in personal and commercial work, fork it, add your own effects. One file per effect, so each contribution is easy to review.</p>
-<pre>src/core.js          shared canvas stage
-src/effects/*.js     one file per effect
-mcp/                 MCP server (stdio + HTTP)</pre></div>
-    </div>
-    <p class="sub" style="margin-top:16px">The MCP endpoint, npm package and shadcn links start working once the site is deployed.</p>
-  </div>
-</section>
-<footer class="site-foot" id="about">
+<section class="mcpsec wrap" id="mcp" aria-labelledby="mcpTitle"></section>
+<section class="faq wrap" id="faq" aria-labelledby="faqTitle"><h2 id="faqTitle">Questions</h2><div class="faq-list"><details><summary>Is Motionverse really free?</summary><p>Yes. Every effect is MIT licensed, so you can use it in personal and client work, change it and ship it without paying or crediting anyone.</p></details><details><summary>Do I need React or a build tool?</summary><p>No. Each effect is one plain JavaScript function. The HTML tab gives you a single paste that works in any site, Webflow and WordPress included. React, Vue, Svelte and Next.js versions are there if you use them.</p></details><details><summary>How do I add effects from my AI editor?</summary><p>Connect the Motionverse MCP server once, then ask in plain words, for example “add the aurora background to my hero”. The MCP page has the setup for Claude Code, Cursor, Codex, Windsurf, VS Code and Gemini CLI.</p></details><details><summary>Will it slow my site down?</summary><p>Each effect is a few kilobytes, pauses when it scrolls out of view, and stops moving for visitors who have turned on reduced motion.</p></details><details><summary>Can I change the colours?</summary><p>Yes. Open any effect to pick a colour, speed and density, and the copied code carries your settings. You can also pass your own colour in code.</p></details><details><summary>How do I request an effect or report a bug?</summary><p>Open an issue on GitHub. Requests with a reference video or link are the easiest to build.</p></details></div></section>
+</div>
+<div id="v-about" class="view" hidden></div>
+<div id="v-blog" class="view" hidden></div>
+<footer class="site-foot" id="foot"><div class="foot-bg" id="footBg" aria-hidden="true"></div>
   <div class="wrap foot-grid">
     <div class="foot-main">
       <a class="logo" href="#" aria-label="Motionverse home"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg><span>motionverse</span></a>
       <p class="foot-lead">A free, open-source universe of animated backgrounds. Every effect is MIT licensed, so you can use it, fork it and make it better.</p>
       <div class="foot-cols">
-        <div><h3>Library</h3><a href="#browse">Browse all effects</a><a href="#install">Install</a><a href="#browse" data-jump="space">Space effects</a></div>
-        <div><h3>Use it with</h3><a href="#install">HTML and Webflow</a><a href="#install">React and Next.js</a><a href="#install">Vue, Svelte, Angular</a></div>
+        <div><h3>Library</h3><a href="#browse">Browse all effects</a><a href="#mcp">MCP server</a><a href="#blog">Blog</a></div>
+        <div><h3>Learn</h3><a href="#blog-webflow-background">HTML and Webflow</a><a href="#mcp">AI editors</a><a href="#about">About</a></div>
         <div><h3>Open source</h3><a href="__GITHUB__" target="_blank" rel="noopener">GitHub repository</a><a href="__GITHUB__/issues" target="_blank" rel="noopener">Request an effect</a><a href="__GITHUB__/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></div>
       </div>
     </div>
-    <a class="maker" href="https://mahir.design" target="_blank" rel="noopener">
-      <span class="maker-photo"><img src="https://www.mahir.design/assets/img/hero-mahir.webp" alt="Mahir Abrar Akash" loading="lazy" onerror="this.remove()"><span class="maker-initials" aria-hidden="true">MA</span></span>
-      <span class="maker-text"><small>Designed and built by</small><b>Mahir Abrar Akash</b><span>Senior product designer</span><span class="maker-link">mahir.design</span></span>
-    </a>
+    <div class="follow"><h3>Follow along</h3><div id="followList"></div></div>
   </div>
   <div class="wrap foot-bottom"><span>© 2026 Mahir Abrar Akash</span><span>Effect code is MIT licensed. This website’s design and content are not.</span></div>
 </footer>
@@ -333,6 +517,13 @@ mcp/                 MCP server (stdio + HTTP)</pre></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<aside class="hello" id="hello" hidden aria-labelledby="helloTitle">
+  <button class="hello-x" id="helloX" aria-label="Close">×</button>
+  <div class="hello-art" id="helloArt"></div>
+  <h3 id="helloTitle">Glad you found this</h3>
+  <p>If Motionverse saved you some time, say hi. More effects are on the way, and I'd love to see what you build.</p>
+  <div class="hello-actions"><a class="hello-main" id="helloIn" target="_blank" rel="noopener">Connect</a><a class="hello-alt" id="helloAlt" target="_blank" rel="noopener">Follow on Dribbble</a></div>
+</aside>
 
 <script>
 /*__BUNDLE__*/

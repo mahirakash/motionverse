@@ -46,7 +46,7 @@ let qT = 0; $('q').addEventListener('input', () => { render(); clearTimeout(qT);
 $('favBtn').addEventListener('click', () => { onlyFav = !onlyFav; $('favBtn').setAttribute('aria-pressed', onlyFav); $('favBtn').textContent = onlyFav ? '♥ Saved' : '♡ Saved'; render(); });
 
 let lazy, heroBgKill = null;
-function mountHeroBg() { if (heroBgKill) heroBgKill(); heroBgKill = dotField($('heroBg'), { color: mode === 'light' ? '#e6c3cb' : '#4a2a38', bg: 'transparent', density: 0.9, still: false }); }
+function mountHeroBg() { if (heroBgKill) heroBgKill(); heroBgKill = dotField($('heroBg'), { color: mode === 'light' ? '#e6c3cb' : '#6b3a4e', bg: 'transparent', density: 1.1, still: false }); }
 function unmountAll() { live.forEach(d => d()); live.clear(); if (lazy) lazy.disconnect(); }
 function render() {
   unmountAll();
@@ -139,14 +139,9 @@ const MCP_SETUP = {
   gemini: ['Run in your terminal', 'gemini mcp add --transport http motionverse ' + MCP_URL]
 };
 let mcpTool = 'claude';
-document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => {
-  mcpTool = b.dataset.tool; document.querySelectorAll('.tool').forEach(z => z.setAttribute('aria-pressed', z === b));
-  $('mcpWhere').textContent = MCP_SETUP[mcpTool][0]; $('mcpCmd').textContent = MCP_SETUP[mcpTool][1]; track('mcp_tool', { tool: mcpTool });
-}));
-$('mcpCopy').addEventListener('click', () => (track('mcp_copy', { tool: mcpTool }), copyText($('mcpCmd').textContent, 'MCP command copied — paste it in your terminal')));
 $('copy').addEventListener('click', async () => {
   const txt = snippet(); track('copy', { effect: cur.id, fw: tab });
-  try { await navigator.clipboard.writeText(txt); toast('Copied ' + txt.length.toLocaleString() + ' characters'); }
+  try { await navigator.clipboard.writeText(txt); toast('Copied ' + txt.length.toLocaleString() + ' characters'); setTimeout(showHello, 2500); }
   catch (err) {
     const r = document.createRange(); r.selectNodeContents($('code')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
     let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { }
@@ -154,11 +149,192 @@ $('copy').addEventListener('click', async () => {
   }
 });
 let tt = 0; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
-function route() { const h = location.hash.slice(1); if (h && FX.some(f => f.id === h)) open(h); else if ($('sheet').classList.contains('open')) close(true); }
+
+/* ---------- pages: MCP, About, Blog ---------- */
+const ME = {
+  name: 'Mahir Abrar Akash', site: 'https://www.mahir.design', photo: 'https://www.mahir.design/assets/img/hero-mahir.webp',
+  support: '', // set to your Ko-fi / Polar / Patreon link to show a support button on the About page
+  links: [
+    ['LinkedIn', 'in/mahirakash', 'https://www.linkedin.com/in/mahirakash', 'in'],
+    ['Dribbble', '@mahirakash', 'https://dribbble.com/mahirakash', 'dr'],
+    ['Behance', '@mahirakash', 'https://www.behance.net/mahirakash', 'be'],
+    ['Website', 'mahir.design', 'https://www.mahir.design', 'web']
+  ]
+};
+const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>';
+const MONO = { in: 'in', dr: 'Dr', be: 'Bē' };
+$('followList').innerHTML = ME.links.map(([n, h, u, k]) => `<a class="flink" href="${u}" target="_blank" rel="noopener"><span class="ic">${k === 'web' ? GLOBE : MONO[k]}</span><span><b>${n}</b><small>${h}</small></span><span class="go" aria-hidden="true">↗</span></a>`).join('');
+
+const fxById = id => FX.find(f => f.id === id) || FX[0];
+const EDITORS = [['claude', 'Claude Code', 'CC'], ['cursor', 'Cursor', 'Cu'], ['codex', 'Codex', 'Cx'], ['windsurf', 'Windsurf', 'Ws'], ['vscode', 'VS Code', 'VS'], ['gemini', 'Gemini CLI', 'Ge']];
+const PROMPTS = ['Add a slow aurora behind my hero section', 'Find a space background for a pricing page', 'Give me the Vue version of the starfield warp', 'Make the fireflies effect match #2563eb', 'Add a subtle grid that reacts to the cursor', 'Put falling cherry blossoms on the 404 page'];
+function editorIcon(k, mono) { return `<span class="mono">${mono}</span><img src="icons/${k}.svg" alt="" width="32" height="32" hidden onload="this.hidden=false;this.previousElementSibling.remove()">`; }
+
+const DEMOS = [
+  { fx: 'aurora', color: '#7dd3c0', bg: '#0b1512', ink: '#eafaf5', accent: '#7dd3c0', brand: 'Quill', links: ['Product', 'Templates', 'Pricing'], cta: 'Start writing',
+    prompt: 'Add a calm aurora behind the hero of my note-taking app. Keep it subtle.', h: 'Notes that write themselves.', p: 'Quill turns meetings, voice memos and links into clean notes you can actually find later.', fw: 'next' },
+  { fx: 'wind-farm', color: '#e6edf3', bg: '#0b1118', ink: '#f2f6fa', accent: '#9fd3ff', brand: 'Northwind', links: ['Projects', 'Impact', 'Careers'], cta: 'Get a quote',
+    prompt: 'My energy startup homepage needs a wind turbine background, dark and calm.', h: 'Clean power, around the clock.', p: 'Offshore wind for cities and factories, from planning to the first kilowatt.', fw: 'react' },
+  { fx: 'spiral-galaxy', color: '#b69cff', bg: '#0e0b18', ink: '#f3efff', accent: '#b69cff', brand: 'Orbit', links: ['Features', 'Changelog', 'Docs'], cta: 'Join the waitlist',
+    prompt: 'Put a slowly spinning galaxy behind our launch page, in purple.', h: 'Launch day is closer than it looks.', p: 'Orbit plans your release, writes the notes and tells your users when it ships.', fw: 'html' }
+];
+$('mcp').innerHTML = `<div class="mx-head">
+  <h2 id="mcpTitle">Ask for motion. Get it in your code.</h2>
+  <p>Connect the Motionverse MCP to Claude Code, Cursor, Codex or any editor that supports MCP, then ask for a background in plain words.</p>
+  <div class="mx-pill" role="tablist" aria-label="Editor">${EDITORS.map(([k, n, m], i) => `<button class="editor" role="tab" data-ed="${k}" aria-pressed="${i === 0}" aria-label="${n}">${editorIcon(k, m)}<span class="nm">${n}</span></button>`).join('')}</div>
+  <div class="mx-code"><div class="mx-where" id="edWhere"></div><div class="cmdrow"><pre id="edCmd"></pre><button class="btn" id="edCopy">Copy</button></div></div>
+</div>
+<div class="mx-demo">
+  <div class="mx-ask"><div class="bubble" id="dPrompt"></div><span class="avatar" aria-hidden="true">You</span></div>
+  <details class="mx-used"><summary><span class="mxlogo"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg></span>Used 2 Motionverse tools</summary><pre id="dCalls"></pre></details>
+  <div class="mx-stage">
+    <button class="mx-nav prev" id="dPrev" aria-label="Previous example">‹</button>
+    <div class="browser"><div class="bbar"><i></i><i></i><i></i><span id="dUrl"></span></div>
+      <div class="site" id="dSite"><div class="site-bg" id="dBg"></div>
+        <div class="site-nav"><b id="dBrand"></b><span id="dLinks"></span><em id="dCta"></em></div>
+        <div class="site-hero"><h3 id="dH"></h3><p id="dP"></p><div class="site-btns"><em id="dCta2"></em><u>See how it works</u></div></div>
+      </div>
+    </div>
+    <button class="mx-nav next" id="dNext" aria-label="Next example">›</button>
+  </div>
+  <div class="mx-dots" id="dDots">${DEMOS.map((_, i) => `<button aria-label="Example ${i + 1}" data-i="${i}"></button>`).join('')}</div>
+</div>
+<div class="mcp-foot"><div class="endpoint"><code id="mcpUrl">${esc(MCP_URL)}</code><button class="btn" id="mcpUrlCopy">Copy URL</button></div><span style="color:var(--muted);font-size:14px">No key, no account. Tools: list_effects, get_effect</span></div>`;
+
+let edKey = 'claude';
+function showEd() { $('edWhere').textContent = MCP_SETUP[edKey][0]; $('edCmd').textContent = MCP_SETUP[edKey][1]; }
+document.querySelectorAll('.mx-pill .editor').forEach(b => b.addEventListener('click', () => { edKey = b.dataset.ed; document.querySelectorAll('.mx-pill .editor').forEach(z => z.setAttribute('aria-pressed', z === b)); showEd(); track('mcp_tool', { tool: edKey }); }));
+showEd();
+$('edCopy').addEventListener('click', () => (track('mcp_copy', { tool: edKey }), copyText($('edCmd').textContent, 'Setup copied')));
+$('mcpUrlCopy').addEventListener('click', () => copyText(MCP_URL, 'URL copied'));
+
+let demoI = 0, demoKill = null, demoOn = false;
+function showDemo(i) {
+  demoI = (i + DEMOS.length) % DEMOS.length; const d = DEMOS[demoI], f = fxById(d.fx);
+  $('dPrompt').textContent = d.prompt;
+  $('dCalls').textContent = `motionverse · list_effects(query: "${f.name.toLowerCase()}")\n  └ best match: ${f.id}\nmotionverse · get_effect(id: "${f.id}", framework: "${d.fw}", color: "${d.color}")\n  └ code with your colour, ready to paste`;
+  $('dUrl').textContent = d.brand.toLowerCase() + '.com';
+  $('dBrand').textContent = d.brand; $('dLinks').innerHTML = d.links.map(l => `<span>${l}</span>`).join(''); $('dCta').textContent = d.cta; $('dCta2').textContent = d.cta;
+  $('dH').textContent = d.h; $('dP').textContent = d.p;
+  const s = $('dSite'); s.style.setProperty('--sbg', d.bg); s.style.setProperty('--sink', d.ink); s.style.setProperty('--sacc', d.accent);
+  document.querySelectorAll('#dDots button').forEach((b, k) => b.setAttribute('aria-current', k === demoI));
+  if (demoKill) { try { (demoKill.destroy || demoKill)(); } catch (e) { } demoKill = null; } $('dBg').innerHTML = '';
+  if (demoOn) { s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); try { demoKill = f.run($('dBg'), { color: d.color, bg: d.bg, speed: 0.9, density: 1 }); } catch (e) { } }
+}
+$('dPrev').addEventListener('click', () => showDemo(demoI - 1));
+$('dNext').addEventListener('click', () => showDemo(demoI + 1));
+$('dDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showDemo(+b.dataset.i); });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { demoOn = true; showDemo(demoI); io.disconnect(); } }, { rootMargin: '200px' }); io.observe($('mcp')); } else { demoOn = true; }
+showDemo(0);
+
+const POSTS = [
+  { slug: 'webflow-background', fx: 'aurora', title: 'Add an animated background to a Webflow or Framer site', date: 'Dec 1, 2026', read: '3 min', body: `
+<p>You don't need a plugin or a paid component for a moving background. Every Motionverse effect is a single script that draws on a canvas, so it works anywhere you can paste custom code.</p>
+<h3>Webflow</h3>
+<ol><li>Open an effect, for example <a href="#aurora">Aurora</a>, pick your colour, and copy the <b>HTML</b> tab.</li>
+<li>In Webflow, add an <b>Embed</b> element inside the section you want to animate and paste the code.</li>
+<li>Give the section <code>position: relative</code> and put your content above it with a higher z-index.</li>
+<li>Publish. The designer canvas doesn't run scripts, so check it on the published site.</li></ol>
+<h3>Framer</h3>
+<p>Add an <b>Embed</b> layer, choose HTML, paste the same code and stretch the layer to fill the frame. Put it at the bottom of the layer list.</p>
+<h3>Keep it light</h3>
+<p>Each effect pauses when it scrolls out of view and stops moving for visitors who have reduced motion turned on, so you don't have to add that yourself. One background per page is usually enough.</p>` },
+  { slug: 'nextjs-performance', fx: 'dot-field', title: 'Animated backgrounds in Next.js without slowing the page', date: 'Nov 28, 2026', read: '4 min', body: `
+<p>Canvas effects run in the browser, so in the App Router they belong in a client component. The <b>Next.js</b> tab on every effect already starts with <code>'use client'</code>.</p>
+<h3>Load it after the content</h3>
+<p>If the background sits in the first screen, import it with <code>next/dynamic</code> and <code>ssr: false</code>. The text paints first and the animation starts a moment later, which keeps your Largest Contentful Paint about the same.</p>
+<pre>const Aurora = dynamic(() => import('./Aurora'), { ssr: false });</pre>
+<h3>Size and frame rate</h3>
+<p>An effect is a few kilobytes with no dependencies. It caps the pixel ratio at 2, pauses off-screen through an IntersectionObserver and cleans up on unmount, so navigating between pages doesn't leave loops running.</p>
+<h3>Test on a slow phone</h3>
+<p>Lower <code>density</code> to 0.6 if you see dropped frames on older Android phones. Most effects look nearly the same.</p>` },
+  { slug: 'ai-editor-setup', fx: 'constellation', title: 'Use Motionverse from Claude Code, Cursor or Codex', date: 'Nov 24, 2026', read: '2 min', body: `
+<p>The Motionverse MCP server lets your AI editor search the library and drop an effect into your project, already written for your framework.</p>
+<h3>Connect once</h3>
+<p>Open the <a href="#mcp">MCP page</a>, pick your editor and copy the one-line setup. Restart the editor if it asks.</p>
+<h3>Then just ask</h3>
+<ul><li>"Show me space backgrounds that would suit a pricing page."</li><li>"Add the ripple grid behind my signup form, in our green."</li><li>"Switch the hero background to the Svelte version."</li></ul>
+<p>The editor calls <code>list_effects</code> to search and <code>get_effect</code> to get the code. Nothing is sent to the server except the effect name and the settings you asked for.</p>` }
+];
+
+$('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p>
+<div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><b>${esc(p.title)}</b><span>${p.date} · ${p.read} read</span></a>`).join('')}</div></div>`;
+
+$('v-about').innerHTML = `<div class="page wrap">
+  <section class="about-hero">
+    <div class="about-me">
+      <figure class="about-photo"><span class="ini">MA</span><img src="${ME.photo}" alt="${ME.name}" loading="lazy" onerror="this.remove()"></figure>
+      <h1>Hi, I'm Mahir.</h1>
+      <p class="about-bio">Product designer from Bangladesh, working with teams in the US. I build Motionverse in the evenings: ${FX.length} free, open-source backgrounds for any stack, with an MCP server so your AI editor can add them for you.</p>
+      <div class="about-cta">
+        <a class="primary" href="https://www.linkedin.com/in/mahirakash" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a href="https://cal.com/mahirakash/15min" target="_blank" rel="noopener">Book a 15-min call</a>
+        ${ME.support ? `<a href="${ME.support}" target="_blank" rel="noopener">Support the project</a>` : ''}
+      </div>
+    </div>
+    <div class="about-scene" data-fx="wind-farm" data-color="#dfe3ea" data-bg="#0d1014" role="img" aria-label="Wind turbines turning over a calm sea"></div>
+  </section>
+  <section class="psec stats" aria-label="Library in numbers">
+    <div class="stat card"><b>${FX.length}</b><span>effects</span></div>
+    <div class="stat card"><b>7</b><span>ways to install</span></div>
+    <div class="stat card"><b>6</b><span>AI editors supported</span></div>
+    <div class="stat card"><b>0</b><span>dependencies</span></div>
+  </section>
+</div>`;
+
+let pageKills = [];
+function mountArt(root) {
+  root.querySelectorAll('[data-fx]').forEach(el => { const f = fxById(el.dataset.fx); try { pageKills.push(f.run(el, Object.assign({ speed: 0.8, density: 1 }, f.dark, f.text ? { text: 'MOTION' } : {}, el.dataset.color ? { color: el.dataset.color, bg: el.dataset.bg } : {}))); } catch (e) { } });
+}
+function killArt() { pageKills.forEach(k => { try { k && (k.destroy || k)(); } catch (e) { } }); pageKills = []; document.querySelectorAll('.view [data-fx]').forEach(el => { el.querySelectorAll('canvas').forEach(c => c.remove()); }); }
+function showView(v, postSlug) {
+  killArt();
+  document.body.dataset.view = v;
+  ['home', 'about', 'blog'].forEach(k => { $('v-' + k).hidden = k !== v; });
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'blog') {
+    const p = POSTS.find(z => z.slug === postSlug);
+    if (p) $('v-blog').innerHTML = `<article class="page wrap"><a class="crumb" href="#blog">← All posts</a><header class="post-head"><h1>${esc(p.title)}</h1><p class="meta-line">${p.date} · ${p.read} read · by ${ME.name}</p></header><div class="post-art" data-fx="${p.fx}"></div><div class="prose">${p.body}</div><p class="prose" style="margin-top:28px"><a href="#${p.fx}">Open the ${esc(fxById(p.fx).name)} effect</a></p></article>`;
+    else $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p><div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><b>${esc(p.title)}</b><span>${p.date} · ${p.read} read</span></a>`).join('')}</div></div>`;
+    mountArt($('v-blog'));
+  }
+  if (v === 'about') mountArt($('v-about'));
+  if (v === 'home') mountHeroBg(); else if (heroBgKill) { heroBgKill(); heroBgKill = null; }
+}
+let curView = 'home';
+function route() {
+  const h = location.hash.slice(1);
+  if (h && FX.some(f => f.id === h)) { open(h); return; }
+  if ($('sheet').classList.contains('open')) close(true);
+  let v = 'home', slug = '';
+  if (h === 'about' || h === 'blog') v = h;
+  else if (h.startsWith('blog-')) { v = 'blog'; slug = h.slice(5); }
+  const changed = v !== curView || v === 'blog';
+  curView = v; if (changed) { showView(v, slug); window.scrollTo(0, 0); track('view', { path: h || 'home' }); }
+  if (v === 'home' && h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+}
+
+/* ---------- thank-you card ---------- */
+function showHello() {
+  try { if (localStorage.getItem('mv-hello')) return; localStorage.setItem('mv-hello', '1'); } catch (e) { }
+  const h = $('hello'); if (!h.hidden) return;
+  $('helloIn').href = 'https://www.linkedin.com/in/mahirakash'; $('helloAlt').href = 'https://dribbble.com/mahirakash';
+  h.hidden = false; const f = fxById('spiral-galaxy');
+  try { pageKills.push(f.run($('helloArt'), Object.assign({ speed: 1, density: 1.2 }, f.dark))); } catch (e) { }
+}
+$('helloX').addEventListener('click', () => { $('hello').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('hello').hidden = true; });
+setTimeout(showHello, 45000);
+
 window.addEventListener('hashchange', route);
 document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => { const b = document.querySelector('.cat[data-c="' + a.dataset.jump + '"]'); if (b) b.click(); }));
 document.documentElement.dataset.kk = mode;
 document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-render(); mountHeroBg(); route(); track('view', { path: location.hash.slice(1) || 'home' });
+(function footBg() { const el = $('footBg'), f = fxById('wave-lines'); if (!el) return; let on = false;
+  const go = () => { if (on) return; on = true; try { f.run(el, { color: mode === 'light' ? '#d9a3b0' : '#ff385c', bg: 'transparent', speed: 0.5, density: 0.9 }); } catch (e) { } };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '300px' }); io.observe(el); } else go(); })();
+const hdr = $('hdr'); const onScroll = () => hdr.classList.toggle('solid', scrollY > 24); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('q').addEventListener('input', () => $('searchBox').classList.toggle('has', !!$('q').value));
+render(); document.body.dataset.view = 'home'; mountHeroBg(); route(); track('view', { path: location.hash.slice(1) || 'home' });
 window.__KK = { FX, snip: (id, fw, m) => { const f = FX.find(z => z.id === id); const o = Object.assign({ speed: 1, density: 1 }, f[m || 'dark'], f.text ? { text: 'HELLO' } : {}); return kkSnippet(f, CORE, f.run.toString(), o, fw, KK_PKG); }, setMode };
 }
