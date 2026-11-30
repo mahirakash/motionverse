@@ -102,6 +102,34 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;padding-bottom:22px;color:var(--muted);font-size:13px}
 @media(max-width:860px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.maker{grid-template-columns:88px minmax(0,1fr)}.maker-photo{width:88px;height:88px}}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;padding:20px clamp(16px,3vw,40px) 40px;align-items:start}
+.stage-col{position:sticky;top:84px}
+.studio .hero{height:calc(100vh - 230px);min-height:360px;margin:0;border-radius:20px}
+.stage-info{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 4px 0}
+.stage-info p{margin:0;font-size:16px;color:var(--muted)}
+.studio .amen{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 18px;padding:12px 0 0;margin:0;border:0;font-size:14px;color:var(--muted)}
+.studio .amen svg{width:18px;height:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 104px);overflow:auto;position:sticky;top:84px}
+.panel-head h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.panel-head .sub{font-size:14px}
+.pgroup{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.pgroup-h{display:flex;justify-content:space-between;align-items:center}
+.pgroup-h h3{margin:0;font-size:15px}
+.linkbtn{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 4px;min-height:36px}
+.linkbtn:hover{color:var(--ink)}
+.prow[hidden]{display:none}
+.prow{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px}
+.plabel{font-size:14px;color:var(--muted);font-weight:600}
+.prow .row{display:flex;align-items:center;gap:10px}
+.prow input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.prow output{width:40px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.prow .textin{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.panel .sw{margin:0}
+.panel .tabs{gap:6px;margin:0}
+.panel .tab{padding:6px 12px;font-size:13px;min-height:34px}
+.panel pre{max-height:260px;font-size:12px}
+.panel .cta{margin-top:2px}
+@media(max-width:1000px){.studio{grid-template-columns:minmax(0,1fr)}.stage-col,.panel{position:static}.studio .hero{height:min(60vh,480px)}.panel{max-height:none}}
 .tophero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);text-align:center}
 .hero-bg{position:absolute;inset:0}
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 75% at 50% 50%,var(--bg) 40%,transparent 100%);pointer-events:none}
@@ -273,28 +301,35 @@ mcp/                 MCP server (stdio + HTTP)</pre></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
   <div class="bar"><div class="wrap"><button class="back" id="close"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>All effects</button><span style="flex:1"></span><div class="seg" role="group" aria-label="Theme"><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div><button class="pill" id="sFav" aria-pressed="false">♡ Save</button></div></div>
-  <div class="listing">
-    <h2 id="sTitle"></h2>
-    <div class="sub" id="sSub"></div>
-    <div class="hero" id="hero"><span class="hint" id="sHint"></span></div>
-    <div class="cols">
-      <div>
-        <p id="sDesc" style="margin:0;font-size:17px"></p>
+  <div class="studio">
+    <div class="stage-col">
+      <div class="hero" id="hero"><span class="hint" id="sHint"></span></div>
+      <div class="stage-info">
+        <p id="sDesc"></p>
         <div class="amen" id="amen"></div>
-        <h3 style="margin:0 0 12px;font-size:20px">Code</h3>
+      </div>
+    </div>
+    <aside class="panel" aria-label="Customise and copy">
+      <div class="panel-head">
+        <h2 id="sTitle"></h2>
+        <div class="sub" id="sSub"></div>
+        <div class="sub" id="bTitle"></div>
+      </div>
+      <section class="pgroup">
+        <div class="pgroup-h"><h3>Customise</h3><button class="linkbtn" id="resetBtn" type="button">Reset</button></div>
+        <div class="prow"><span class="plabel">Colour</span><div class="sw" id="sw"></div></div>
+        <div class="prow"><label class="plabel" for="spd">Speed</label><div class="row"><input id="spd" type="range" min="0.2" max="3" step="0.1"><output id="spdO"></output></div></div>
+        <div class="prow"><label class="plabel" for="den">Density</label><div class="row"><input id="den" type="range" min="0.3" max="2" step="0.1"><output id="denO"></output></div></div>
+        <div class="prow" id="txtF" hidden><label class="plabel" for="txt">Text</label><input class="textin" id="txt" maxlength="14"></div>
+      </section>
+      <section class="pgroup">
+        <div class="pgroup-h"><h3>Get the code</h3></div>
         <div class="tabs" role="tablist" id="tabs"></div>
         <pre id="code"></pre>
-      </div>
-      <aside class="book">
-        <h3 id="bTitle"></h3>
-        <div class="field"><label>Colour</label><div class="sw" id="sw"></div></div>
-        <div class="field"><label for="spd">Speed</label><div class="row"><input id="spd" type="range" min="0.2" max="3" step="0.1"><output id="spdO"></output></div></div>
-        <div class="field"><label for="den">Density</label><div class="row"><input id="den" type="range" min="0.3" max="2" step="0.1"><output id="denO"></output></div></div>
-        <div class="field" id="txtF" hidden><label for="txt">Text</label><input class="textin" id="txt" maxlength="14"></div>
         <button class="cta" id="copy">Copy code</button>
         <p class="fine" id="fine">Zero dependencies — nothing to install</p>
-      </aside>
-    </div>
+      </section>
+    </aside>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>

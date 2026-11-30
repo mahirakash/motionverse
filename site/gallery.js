@@ -89,7 +89,7 @@ function open(id, keep) {
   cur = f; opts = Object.assign({ color: f[mode].color, bg: f[mode].bg, speed: 1, density: 1 }, f.text ? { text: 'HELLO' } : {});
   if (keep) { opts.speed = prev.speed; opts.density = prev.density; if (f.text) opts.text = prev.text; }
   unmountAll(); if (heroBgKill) { heroBgKill(); heroBgKill = null; }
-  $('sTitle').textContent = f.name; $('bTitle').innerHTML = `Free <small>· ${f.kb} KB · MIT</small>`;
+  $('sTitle').textContent = f.name; $('bTitle').textContent = `Free · ${f.kb} KB · MIT licence`;
   $('sSub').innerHTML = `${CATS.find(c => c[0] === f.cat)[1]}${f.i ? ' · Interactive' : ''} · <span style="text-decoration:underline">${esc(f.fn)}()</span>`;
   $('sDesc').textContent = f.desc;
   $('sHint').textContent = /ripple|bubbles|runner|train/.test(f.id) ? 'Tap or click to interact' : f.i ? 'Move your cursor over it' : 'Live preview';
@@ -122,6 +122,7 @@ $('spd').addEventListener('input', e => { opts.speed = +e.target.value; $('spdO'
 $('den').addEventListener('input', e => { opts.density = +e.target.value; $('denO').textContent = (+e.target.value).toFixed(1) + '×'; remount(); });
 $('txt').addEventListener('input', e => { opts.text = e.target.value || ' '; remount(); });
 $('close').addEventListener('click', () => close(false));
+$('resetBtn').addEventListener('click', () => { const keepTab = tab; open(cur.id, false); setTab(keepTab); toast('Reset to defaults'); });
 $('sFav').addEventListener('click', () => { toggleFav(cur.id); $('sFav').setAttribute('aria-pressed', favs.includes(cur.id)); $('sFav').textContent = favs.includes(cur.id) ? '♥ Saved' : '♡ Save'; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').classList.contains('open')) close(false); });
 async function copyText(txt, label) {
