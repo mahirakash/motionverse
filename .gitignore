@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+public/
+mcp/data.mjs
+.netlify/
+.env
