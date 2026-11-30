@@ -92,7 +92,7 @@ function open(id, keep) {
   $('sTitle').textContent = f.name; $('bTitle').innerHTML = `Free <small>· ${f.kb} KB · MIT</small>`;
   $('sSub').innerHTML = `${CATS.find(c => c[0] === f.cat)[1]}${f.i ? ' · Interactive' : ''} · <span style="text-decoration:underline">${esc(f.fn)}()</span>`;
   $('sDesc').textContent = f.desc;
-  $('sHint').textContent = /ripple|bubbles/.test(f.id) ? 'Click to interact' : f.i ? 'Move your cursor over it' : 'Live preview';
+  $('sHint').textContent = /ripple|bubbles|runner|train/.test(f.id) ? 'Tap or click to interact' : f.i ? 'Move your cursor over it' : 'Live preview';
   $('amen').innerHTML = AMEN.concat(f.i ? [['interactive', 'Reacts to cursor and touch']] : []).map(([k, l]) => `<div><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</div>`).join('');
   $('hero').style.background = opts.bg; $('hero').style.boxShadow = mode === 'light' ? 'inset 0 0 0 1px var(--line)' : '';
   const sw = [f[mode].color, SW[mode][1], SW[mode][0], f.tint[mode]].concat(SW[mode].slice(2).filter(c => c !== f.tint[mode])).filter((c, i, a) => a.indexOf(c) === i).slice(0, 6);
@@ -128,7 +128,21 @@ async function copyText(txt, label) {
   try { await navigator.clipboard.writeText(txt); toast(label || 'Copied'); }
   catch (err) { toast('Copy failed — select the text and press Ctrl/⌘ + C'); }
 }
-$('mcpCopy').addEventListener('click', () => (track('mcp_copy'), copyText($('mcpCmd').textContent, 'MCP command copied — paste it in your terminal')));
+const MCP_URL = KK_SITE + '/mcp';
+const MCP_SETUP = {
+  claude: ['Run in your terminal', 'claude mcp add --transport http motionverse ' + MCP_URL],
+  cursor: ['Add to ~/.cursor/mcp.json (or Cursor Settings → MCP → Add new server)', JSON.stringify({ mcpServers: { motionverse: { url: MCP_URL } } }, null, 2)],
+  codex: ['Run in your terminal', 'codex mcp add motionverse --url ' + MCP_URL],
+  windsurf: ['Add to ~/.codeium/windsurf/mcp_config.json, then press refresh in Cascade', JSON.stringify({ mcpServers: { motionverse: { serverUrl: MCP_URL } } }, null, 2)],
+  vscode: ['Run in your terminal (or add it to .vscode/mcp.json)', "code --add-mcp '" + JSON.stringify({ name: 'motionverse', type: 'http', url: MCP_URL }) + "'"],
+  gemini: ['Run in your terminal', 'gemini mcp add --transport http motionverse ' + MCP_URL]
+};
+let mcpTool = 'claude';
+document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => {
+  mcpTool = b.dataset.tool; document.querySelectorAll('.tool').forEach(z => z.setAttribute('aria-pressed', z === b));
+  $('mcpWhere').textContent = MCP_SETUP[mcpTool][0]; $('mcpCmd').textContent = MCP_SETUP[mcpTool][1]; track('mcp_tool', { tool: mcpTool });
+}));
+$('mcpCopy').addEventListener('click', () => (track('mcp_copy', { tool: mcpTool }), copyText($('mcpCmd').textContent, 'MCP command copied — paste it in your terminal')));
 $('copy').addEventListener('click', async () => {
   const txt = snippet(); track('copy', { effect: cur.id, fw: tab });
   try { await navigator.clipboard.writeText(txt); toast('Copied ' + txt.length.toLocaleString() + ' characters'); }
@@ -141,6 +155,7 @@ $('copy').addEventListener('click', async () => {
 let tt = 0; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
 function route() { const h = location.hash.slice(1); if (h && FX.some(f => f.id === h)) open(h); else if ($('sheet').classList.contains('open')) close(true); }
 window.addEventListener('hashchange', route);
+document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => { const b = document.querySelector('.cat[data-c="' + a.dataset.jump + '"]'); if (b) b.click(); }));
 document.documentElement.dataset.kk = mode;
 document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
 render(); mountHeroBg(); route(); track('view', { path: location.hash.slice(1) || 'home' });

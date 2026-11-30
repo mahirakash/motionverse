@@ -1,6 +1,6 @@
 # Motionverse
 
-64 free, dependency-free animated canvas backgrounds — black holes, planets, a sun with flares, aurora, rain, circuit boards and more. Works in any stack, MIT licensed, with an MCP server so AI editors can add effects for you.
+70 free, dependency-free animated canvas backgrounds — black holes, planets, a sun with flares, aurora, rain, circuit boards and more. Works in any stack, MIT licensed, with an MCP server so AI editors can add effects for you.
 
 ## Use it
 

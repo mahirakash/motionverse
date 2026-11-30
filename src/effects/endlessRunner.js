@@ -25,13 +25,13 @@ function endlessRunner(el, o) {
         x.lineCap = 'round'; x.strokeStyle = s.col(1, 0.25); x.lineWidth = 5 * S;
         for (var sd = 0; sd < 2; sd++) {
           var ph = p + sd * Math.PI, air = y < 0;
-          limb(px, hy, air ? (sd ? 0.9 : -0.3) : 0.7 * Math.sin(ph), L, air ? (sd ? 1.6 : 0.4) : -(0.2 + 1.2 * Math.max(0, Math.sin(ph + 1.4))), L);
+          limb(px, hy, air ? (sd ? 0.9 : -0.3) : 0.7 * Math.sin(ph), L, air ? (sd ? 1.6 : 0.4) : (0.2 + 1.2 * Math.max(0, Math.sin(ph + 1.4))), L);
           limb(px + 4 * S, hy - L, air ? (sd ? -2.2 : 2) : -0.9 * Math.sin(ph), L * 0.7, -1.4, L * 0.6);
         }
         x.lineWidth = 6 * S; x.beginPath(); x.moveTo(px, hy); x.lineTo(px + 4 * S, hy - L * 1.1); x.stroke();
         x.fillStyle = s.col(1, 0.25); x.beginPath(); x.arc(px + 7 * S, hy - L * 1.1 - 8 * S, 6 * S, 0, 6.283); x.fill();
-        x.fillStyle = s.col(0.7); x.font = '600 ' + Math.round(13 * S + 4) + 'px system-ui,sans-serif'; x.textAlign = 'right';
-        x.fillText(Math.floor(dist / (20 * S)) + ' m', s.w - 16, 28);
+        x.fillStyle = s.col(0.7); x.font = '600 ' + Math.round(13 * S + 4) + 'px system-ui,sans-serif'; x.textAlign = 'left';
+        x.fillText(Math.floor(dist / (20 * S)) + ' m', 16, 28);
       }
     };
   });

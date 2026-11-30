@@ -1,6 +1,6 @@
 function trainRide(el, o) {
   return kkStage(el, o, function (s) {
-    var x = s.x, off = 0, puffs = [];
+    var x = s.x, off = 0, puffs = [], hop = 0, hv = 0;
     return {
       frame: function (t, dt) {
         var S = Math.min(s.w / 900, s.h / 500), sp = 260 * S * (s.mx > -1e3 ? 0.4 + s.mx / s.w * 1.8 : 1);
@@ -13,7 +13,9 @@ function trainRide(el, o) {
         x.beginPath(); for (pole = -(off % (220 * S)) - 220 * S; pole < s.w; pole += 220 * S) { x.moveTo(pole, gy - 145 * S); x.quadraticCurveTo(pole + 110 * S, gy - 128 * S, pole + 220 * S, gy - 145 * S); } x.stroke();
         x.fillStyle = s.col(0.25); for (var sl = -(off % (24 * S)); sl < s.w; sl += 24 * S) x.fillRect(sl, gy + 4 * S, 12 * S, 4 * S);
         x.fillStyle = s.col(0.6); x.fillRect(0, gy, s.w, 2.5 * S);
-        var tx = s.w * 0.12, ty = gy - 4 * S, bounce = Math.sin(t * 22) * 0.8 * S, cars = 3;
+        while (s.clicks.length) { s.clicks.shift(); if (hop === 0) { hv = -420 * S; for (var pb = 0; pb < 8; pb++) puffs.push({ x: s.w * 0.12 + 3 * 150 * S + 119 * S + (Math.random() - 0.5) * 30 * S, y: gy - 100 * S, r: 10 * S, l: 1 }); } }
+        hv += 1400 * S * dt; hop = Math.min(0, hop + hv * dt); if (hop === 0) hv = 0;
+        var tx = s.w * 0.12, ty = gy - 4 * S + hop, bounce = Math.sin(t * 22) * 0.8 * S, cars = 3;
         x.fillStyle = s.col(0.9, 0.15);
         for (var c = 0; c < cars; c++) {
           var cx = tx + c * 150 * S;

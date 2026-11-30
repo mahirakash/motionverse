@@ -741,7 +741,7 @@ function moonCloseup(el, o) {
 
 function runner(el, o) {
   return kkStage(el, o, function (s) {
-    var x = s.x, dust = [], off = 0;
+    var x = s.x, dust = [], off = 0, jy = 0, jv = 0;
     function limb(x0, y0, a1, l1, a2, l2) { var x1 = x0 + Math.sin(a1) * l1, y1 = y0 + Math.cos(a1) * l1; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.lineTo(x1 + Math.sin(a1 - a2) * l2, y1 + Math.cos(a1 - a2) * l2); x.stroke(); return [x1 + Math.sin(a1 - a2) * l2, y1 + Math.cos(a1 - a2) * l2]; }
     return {
       frame: function (t, dt) {
@@ -755,13 +755,16 @@ function runner(el, o) {
         }
         x.strokeStyle = s.col(0.5); x.lineWidth = 2; x.beginPath(); x.moveTo(0, gy); x.lineTo(s.w, gy); x.stroke();
         x.strokeStyle = s.col(0.25); x.setLineDash([24 * S, 40 * S]); x.lineDashOffset = off; x.beginPath(); x.moveTo(0, gy + 14 * S); x.lineTo(s.w, gy + 14 * S); x.stroke(); x.setLineDash([]);
-        var cx = s.w * 0.42, L = 34 * S, bob = Math.abs(Math.sin(p)) * 7 * S, hy = gy - L * 2.05 + bob, lean = 0.22;
+        while (s.clicks.length) { s.clicks.shift(); if (jy === 0) jv = -430 * S; }
+        jv += 1700 * S * dt; jy = Math.min(0, jy + jv * dt);
+        if (jy === 0 && jv > 0) { if (jv > 300 * S) for (var dd = 0; dd < 10; dd++) dust.push({ x: s.w * 0.42, y: gy, vx: (Math.random() - 0.5) * 220, vy: -30 - Math.random() * 60, l: 1 }); jv = 0; }
+        var air = jy < 0, cx = s.w * 0.42, L = 34 * S, bob = air ? 0 : Math.abs(Math.sin(p)) * 7 * S, hy = gy - L * 2.05 + bob + jy, lean = 0.22;
         x.lineCap = 'round'; x.lineJoin = 'round';
         for (var side = 0; side < 2; side++) {
           var ph = p + side * Math.PI, far = side === 0;
           x.strokeStyle = far ? s.col(0.45) : s.col(1, 0.2); x.lineWidth = 9 * S;
-          var th = 0.75 * Math.sin(ph), kn = 0.25 + 1.25 * Math.max(0, Math.sin(ph + 1.4)), ft = limb(cx, hy, th, L, -kn, L);
-          if (!far && ft[1] > gy - 3 * S && Math.random() < 0.5) dust.push({ x: ft[0], y: gy, vx: -60 - Math.random() * 80, vy: -20 - Math.random() * 40, l: 1 });
+          var th = air ? (side ? 0.9 : -0.4) : 0.75 * Math.sin(ph), kn = air ? (side ? 1.7 : 0.5) : 0.25 + 1.25 * Math.max(0, Math.sin(ph + 1.4)), ft = limb(cx, hy, th, L, kn, L);
+          if (!far && !air && ft[1] > gy - 3 * S && Math.random() < 0.5) dust.push({ x: ft[0], y: gy, vx: -60 - Math.random() * 80, vy: -20 - Math.random() * 40, l: 1 });
           var sh = [cx + Math.sin(lean) * L * 1.15, hy - Math.cos(lean) * L * 1.15], ar = -0.9 * Math.sin(ph);
           x.lineWidth = 7 * S; limb(sh[0], sh[1], ar, L * 0.72, -1.5, L * 0.62);
           if (side === 0) {
@@ -802,13 +805,13 @@ function endlessRunner(el, o) {
         x.lineCap = 'round'; x.strokeStyle = s.col(1, 0.25); x.lineWidth = 5 * S;
         for (var sd = 0; sd < 2; sd++) {
           var ph = p + sd * Math.PI, air = y < 0;
-          limb(px, hy, air ? (sd ? 0.9 : -0.3) : 0.7 * Math.sin(ph), L, air ? (sd ? 1.6 : 0.4) : -(0.2 + 1.2 * Math.max(0, Math.sin(ph + 1.4))), L);
+          limb(px, hy, air ? (sd ? 0.9 : -0.3) : 0.7 * Math.sin(ph), L, air ? (sd ? 1.6 : 0.4) : (0.2 + 1.2 * Math.max(0, Math.sin(ph + 1.4))), L);
           limb(px + 4 * S, hy - L, air ? (sd ? -2.2 : 2) : -0.9 * Math.sin(ph), L * 0.7, -1.4, L * 0.6);
         }
         x.lineWidth = 6 * S; x.beginPath(); x.moveTo(px, hy); x.lineTo(px + 4 * S, hy - L * 1.1); x.stroke();
         x.fillStyle = s.col(1, 0.25); x.beginPath(); x.arc(px + 7 * S, hy - L * 1.1 - 8 * S, 6 * S, 0, 6.283); x.fill();
-        x.fillStyle = s.col(0.7); x.font = '600 ' + Math.round(13 * S + 4) + 'px system-ui,sans-serif'; x.textAlign = 'right';
-        x.fillText(Math.floor(dist / (20 * S)) + ' m', s.w - 16, 28);
+        x.fillStyle = s.col(0.7); x.font = '600 ' + Math.round(13 * S + 4) + 'px system-ui,sans-serif'; x.textAlign = 'left';
+        x.fillText(Math.floor(dist / (20 * S)) + ' m', 16, 28);
       }
     };
   });
@@ -894,7 +897,7 @@ function cityDrive(el, o) {
 
 function trainRide(el, o) {
   return kkStage(el, o, function (s) {
-    var x = s.x, off = 0, puffs = [];
+    var x = s.x, off = 0, puffs = [], hop = 0, hv = 0;
     return {
       frame: function (t, dt) {
         var S = Math.min(s.w / 900, s.h / 500), sp = 260 * S * (s.mx > -1e3 ? 0.4 + s.mx / s.w * 1.8 : 1);
@@ -907,7 +910,9 @@ function trainRide(el, o) {
         x.beginPath(); for (pole = -(off % (220 * S)) - 220 * S; pole < s.w; pole += 220 * S) { x.moveTo(pole, gy - 145 * S); x.quadraticCurveTo(pole + 110 * S, gy - 128 * S, pole + 220 * S, gy - 145 * S); } x.stroke();
         x.fillStyle = s.col(0.25); for (var sl = -(off % (24 * S)); sl < s.w; sl += 24 * S) x.fillRect(sl, gy + 4 * S, 12 * S, 4 * S);
         x.fillStyle = s.col(0.6); x.fillRect(0, gy, s.w, 2.5 * S);
-        var tx = s.w * 0.12, ty = gy - 4 * S, bounce = Math.sin(t * 22) * 0.8 * S, cars = 3;
+        while (s.clicks.length) { s.clicks.shift(); if (hop === 0) { hv = -420 * S; for (var pb = 0; pb < 8; pb++) puffs.push({ x: s.w * 0.12 + 3 * 150 * S + 119 * S + (Math.random() - 0.5) * 30 * S, y: gy - 100 * S, r: 10 * S, l: 1 }); } }
+        hv += 1400 * S * dt; hop = Math.min(0, hop + hv * dt); if (hop === 0) hv = 0;
+        var tx = s.w * 0.12, ty = gy - 4 * S + hop, bounce = Math.sin(t * 22) * 0.8 * S, cars = 3;
         x.fillStyle = s.col(0.9, 0.15);
         for (var c = 0; c < cars; c++) {
           var cx = tx + c * 150 * S;
@@ -1140,13 +1145,20 @@ function paperPlanes(el, o) {
 
 function cherryBlossom(el, o) {
   return kkStage(el, o, function (s) {
-    var x = s.x, segs = [], flowers = [], P = [], wind = 0;
-    function grow(x0, y0, a, len, w, d) {
-      if (d > 7 || len < 6) { flowers.push([x0, y0, 0.6 + Math.random() * 0.6, Math.random() * 6.283]); return; }
-      var x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len; segs.push([x0, y0, x1, y1, w]);
-      if (d > 3 && Math.random() < 0.6) flowers.push([x1, y1, 0.5 + Math.random() * 0.7, Math.random() * 6.283]);
-      grow(x1, y1, a + 0.25 + Math.random() * 0.35, len * (0.7 + Math.random() * 0.15), w * 0.7, d + 1);
-      if (Math.random() < 0.85) grow(x1, y1, a - 0.3 - Math.random() * 0.45, len * (0.62 + Math.random() * 0.15), w * 0.62, d + 1);
+    var x = s.x, segs = [], flowers = [], P = [], wind = 0, roots = [], cmx = -1e4, cmy = -1e4, cv = 0, T = 0;
+    function grow(x0, y0, a, len, w, d, r) {
+      if (d > 7 || len < 6) { flowers.push([x0, y0, 0.6 + Math.random() * 0.6, Math.random() * 6.283, r]); return; }
+      var x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len; segs.push([x0, y0, x1, y1, w, r]);
+      if (d > 3 && Math.random() < 0.6) flowers.push([x1, y1, 0.5 + Math.random() * 0.7, Math.random() * 6.283, r]);
+      grow(x1, y1, a + 0.25 + Math.random() * 0.35, len * (0.7 + Math.random() * 0.15), w * 0.7, d + 1, r);
+      if (Math.random() < 0.85) grow(x1, y1, a - 0.3 - Math.random() * 0.45, len * (0.62 + Math.random() * 0.15), w * 0.62, d + 1, r);
+    }
+    // One smooth displacement field bends every branch point and flower, so branches stay joined.
+    function bend(px, py, r) {
+      var S = Math.min(s.w, s.h), rt = roots[r], w = Math.min(1, Math.hypot(px - rt[0], py - rt[1]) / (S * 0.75)); w = w * w;
+      var sway = (Math.sin(T * 0.9 + px * 0.004) * 0.6 + Math.sin(T * 1.7 + py * 0.006) * 0.4) * 10 * w * (S / 500);
+      var dx = px - cmx, dy = py - cmy, d = Math.sqrt(dx * dx + dy * dy) || 1, R = S * 0.32, k = Math.exp(-d * d / (2 * R * R)) * S * 0.07 * w * cv;
+      return [px + dx / d * k + sway * 0.5, py + dy / d * k + sway];
     }
     function petal(sz) { x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(sz * 0.6, -sz * 0.35, sz * 0.9, sz * 0.05, sz, -sz * 0.08); x.lineTo(sz * 0.85, sz * 0.12); x.bezierCurveTo(sz * 0.8, sz * 0.4, sz * 0.4, sz * 0.4, 0, 0); x.fill(); }
     function flower(cx, cy, sz, r) {
@@ -1158,20 +1170,26 @@ function cherryBlossom(el, o) {
     return {
       resize: function () {
         segs = []; flowers = []; P = []; var S = Math.min(s.w, s.h);
-        grow(-S * 0.05, S * 0.18, 0.12, S * 0.3, S * 0.045, 0);
-        grow(s.w + S * 0.05, s.h * 0.05, Math.PI - 0.35, S * 0.22, S * 0.032, 1);
+        roots = [[-S * 0.05, S * 0.18], [s.w + S * 0.05, s.h * 0.05]];
+        grow(roots[0][0], roots[0][1], 0.12, S * 0.3, S * 0.045, 0, 0);
+        grow(roots[1][0], roots[1][1], Math.PI - 0.35, S * 0.22, S * 0.032, 1, 1);
         for (var i = 0; i < Math.round(60 * s.density); i++) P.push(mk(null, false));
       },
       frame: function (t, dt) {
         s.clear(); wind += ((s.mx > -1e3 ? (s.mx / s.w - 0.3) * 120 : 25 + Math.sin(t * 0.4) * 20) - wind) * 0.03;
-        var sway = Math.sin(t * 0.8) * 1.5;
+        T = t; var on = s.mx > -1e3;
+        if (on) { if (cmx < -1e3) { cmx = s.mx; cmy = s.my; } cmx += (s.mx - cmx) * 0.12; cmy += (s.my - cmy) * 0.12; }
+        cv += ((on ? 1 : 0) - cv) * (on ? 0.08 : 0.04);
         x.lineCap = 'round'; x.strokeStyle = s.light ? s.hsl(10, 0.9, -35, -40) : s.hsl(10, 0.9, -45, -40);
-        for (var i = 0; i < segs.length; i++) { var g = segs[i]; x.lineWidth = g[4]; x.beginPath(); x.moveTo(g[0], g[1] + sway * (g[0] / s.w)); x.lineTo(g[2], g[3] + sway * (g[2] / s.w)); x.stroke(); }
+        for (var i = 0; i < segs.length; i++) { var g = segs[i], a = bend(g[0], g[1], g[5]), b = bend(g[2], g[3], g[5]); x.lineWidth = g[4]; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
         var S = Math.min(s.w, s.h) / 500;
-        for (i = 0; i < flowers.length; i++) { var f = flowers[i]; flower(f[0], f[1] + sway * (f[0] / s.w), 9 * f[2] * S, f[3] + Math.sin(t + i) * 0.05); }
+        for (i = 0; i < flowers.length; i++) {
+          var f = flowers[i], q = bend(f[0], f[1], f[4]); flower(q[0], q[1], 9 * f[2] * S, f[3] + Math.sin(t + i) * 0.05);
+          if (cv > 0.3 && P.length < 160 && Math.hypot(q[0] - cmx, q[1] - cmy) < Math.min(s.w, s.h) * 0.18 && Math.random() < dt * 0.8) { var np = mk(null, true); np.x = q[0]; np.y = q[1]; P.push(np); }
+        }
         for (i = 0; i < P.length; i++) {
           var p = P[i]; p.y += (28 + 20 * p.z) * dt; p.x += (wind + Math.sin(t * 1.3 + p.ph) * 25) * dt * p.z; p.r += p.vr * dt;
-          if (p.y > s.h + 20 || p.x > s.w + 30 || p.x < -30) mk(p, true);
+          if (p.y > s.h + 20 || p.x > s.w + 30 || p.x < -30) { if (P.length > Math.round(60 * s.density)) { P.splice(i, 1); i--; continue; } mk(p, true); }
           var fl = Math.cos(t * 2 + p.ph);
           x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.max(0.2, Math.abs(fl)));
           x.fillStyle = s.col(0.55 + p.z * 0.35, fl > 0 ? 0.55 : 0.35); petal(8 * p.z * S); x.restore();
@@ -1201,6 +1219,206 @@ function fallingLeaves(el, o) {
           x.fillStyle = s.hsl((f.c - 0.5) * 60, 0.55 + f.z * 0.35, flip > 0 ? 0 : -12); x.strokeStyle = s.col(0.45, 0.6); x.lineWidth = 1;
           leaf(sz); x.restore();
         }
+      }
+    };
+  });
+}
+
+function supernova(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, ph = 0, D = [], st = [];
+    function boom() { ph = 0.0001; D = []; for (var i = 0; i < Math.round(700 * s.density); i++) { var a = Math.random() * 6.283, v = 0.25 + Math.pow(Math.random(), 0.5) * 0.75; D.push({ a: a, v: v, c: Math.random(), w: Math.random() * 6.283 }); } }
+    return {
+      resize: function () { st = []; for (var i = 0; i < 180; i++) st.push([Math.random() * s.w, Math.random() * s.h, Math.random()]); },
+      frame: function (t, dt) {
+        while (s.clicks.length) { s.clicks.shift(); boom(); }
+        ph += dt / 9; if (ph >= 1) boom();
+        s.clear();
+        var cx = s.w / 2, cy = s.h / 2, M = Math.min(s.w, s.h), p = ph;
+        for (var i = 0; i < st.length; i++) { x.fillStyle = s.light ? s.col(0.3 * st[i][2]) : 'rgba(255,255,255,' + (0.2 + 0.5 * st[i][2]) + ')'; x.fillRect(st[i][0], st[i][1], 1.2, 1.2); }
+        x.globalCompositeOperation = s.blend;
+        if (p < 0.18) {
+          var k = p / 0.18, r = M * (0.05 + 0.07 * k + Math.sin(t * 30) * 0.004 * k);
+          var g = x.createRadialGradient(cx, cy, 0, cx, cy, r * 2.5); g.addColorStop(0, s.col(1, 0.9)); g.addColorStop(0.35, s.hsl(-20, 0.8, 5)); g.addColorStop(1, s.col(0));
+          x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 2.5, 0, 6.283); x.fill();
+        } else {
+          var e = (p - 0.18) / 0.82, R = M * 0.62 * Math.pow(e, 0.55);
+          if (e < 0.1) { var f = 1 - e / 0.1, fl = x.createRadialGradient(cx, cy, 0, cx, cy, M * 0.9); fl.addColorStop(0, s.col(f, 1)); fl.addColorStop(0.3, s.col(f * 0.6, 0.6)); fl.addColorStop(1, s.col(0)); x.fillStyle = fl; x.fillRect(0, 0, s.w, s.h); }
+          x.strokeStyle = s.col(0.6 * (1 - e), 0.7); x.lineWidth = 2 + 6 * (1 - e); x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.stroke();
+          for (i = 0; i < D.length; i++) {
+            var d = D[i], rr = R * d.v * (1 + 0.05 * Math.sin(d.w + t)), px = cx + Math.cos(d.a) * rr, py = cy + Math.sin(d.a) * rr, tail = 10 + 30 * (1 - e);
+            x.strokeStyle = s.hsl((d.c - 0.5) * 80, (1 - e * 0.7) * 0.7, 10 - d.c * 10); x.lineWidth = 1.2;
+            x.beginPath(); x.moveTo(px - Math.cos(d.a) * tail * d.v, py - Math.sin(d.a) * tail * d.v); x.lineTo(px, py); x.stroke();
+          }
+          var neb = x.createRadialGradient(cx, cy, R * 0.2, cx, cy, R); neb.addColorStop(0, s.col(0)); neb.addColorStop(0.7, s.hsl(-30, 0.12 * (1 - e * 0.5))); neb.addColorStop(1, s.col(0));
+          x.fillStyle = neb; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+          var pr = 3 + Math.sin(t * 20) * 1.5; x.fillStyle = s.col(1, 1); x.beginPath(); x.arc(cx, cy, pr, 0, 6.283); x.fill();
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function einsteinRing(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, B = [], lx = 0, ly = 0;
+    function build() {
+      B = []; var n = Math.round(1400 * s.density);
+      for (var i = 0; i < n; i++) B.push([Math.random() * s.w, Math.random() * s.h, Math.random() * 0.9 + 0.1]);
+      for (i = 0; i < Math.round(700 * s.density); i++) { var r = Math.pow(Math.random(), 0.7) * Math.min(s.w, s.h) * 0.09, a = Math.random() * 6.283; B.push([s.w * 0.5 + Math.cos(a) * r * 1.6, s.h * 0.5 + Math.sin(a) * r, 2]); }
+      lx = s.w / 2 + 40; ly = s.h / 2 - 20;
+    }
+    return {
+      resize: build,
+      frame: function (t) {
+        s.clear();
+        var tx = s.mx > -1e3 ? s.mx : s.w / 2 + Math.cos(t * 0.35) * s.w * 0.12, ty = s.my > -1e3 ? s.my : s.h / 2 + Math.sin(t * 0.5) * s.h * 0.1;
+        lx += (tx - lx) * 0.08; ly += (ty - ly) * 0.08;
+        var TE = Math.min(s.w, s.h) * 0.16, bk = [[], [], []];
+        for (var i = 0; i < B.length; i++) {
+          var b = B[i], dx = b[0] - lx, dy = b[1] - ly, be = Math.sqrt(dx * dx + dy * dy) || 0.01, q = Math.sqrt(be * be + 4 * TE * TE);
+          var t1 = (be + q) / 2, t2 = (be - q) / 2, ux = dx / be, uy = dy / be;
+          var mag = Math.min(3, TE * TE / (be * Math.abs(be - TE) + 40)), k = b[2] === 2 ? 2 : Math.min(2, Math.floor(b[2] * 2 + mag));
+          bk[k].push(lx + ux * t1, ly + uy * t1, 1 + mag * 0.4);
+          if (be < TE * 3) bk[Math.min(2, k)].push(lx + ux * t2, ly + uy * t2, 0.8 + mag * 0.3);
+        }
+        x.globalCompositeOperation = s.blend;
+        for (var c = 0; c < 3; c++) { var L = bk[c]; x.fillStyle = c === 2 ? s.col(0.9, 0.5) : s.col(0.35 + c * 0.3, 0.6); for (var j = 0; j < L.length; j += 3) x.fillRect(L[j], L[j + 1], L[j + 2], L[j + 2]); }
+        var g = x.createRadialGradient(lx, ly, 0, lx, ly, TE * 0.5); g.addColorStop(0, s.col(0.5, 0.8)); g.addColorStop(1, s.col(0));
+        x.fillStyle = g; x.beginPath(); x.arc(lx, ly, TE * 0.5, 0, 6.283); x.fill();
+        x.globalCompositeOperation = 'source-over';
+        x.strokeStyle = s.col(0.12); x.setLineDash([3, 6]); x.beginPath(); x.arc(lx, ly, TE, 0, 6.283); x.stroke(); x.setLineDash([]);
+      }
+    };
+  });
+}
+
+function gravitationalWaves(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, cyc = 0, rings = [], last = 0;
+    return {
+      frame: function (t, dt) {
+        cyc += dt / 10; if (cyc > 1) { cyc = 0; rings = []; }
+        s.clear();
+        var cx = s.w / 2, cy = s.h / 2, M = Math.max(s.w, s.h), m = Math.min(s.w, s.h), phase = cyc < 0.8 ? cyc / 0.8 : 1;
+        var sep = m * 0.2 * Math.pow(1 - phase, 0.6) + 2, om = 1.5 + 20 * Math.pow(phase, 3), ang = t * om;
+        if (cyc < 0.8 && t - last > Math.PI / om) { rings.push({ r: sep, a: 0.3 + phase * 0.7 }); last = t; }
+        if (cyc >= 0.8 && cyc - dt / 10 < 0.8) for (var q = 0; q < 6; q++) rings.push({ r: q * 12, a: 1 });
+        var g = 22 / Math.sqrt(s.density), bk = [[], [], [], []];
+        for (var py = g / 2; py < s.h; py += g) for (var px = g / 2; px < s.w; px += g) {
+          var dx = px - cx, dy = py - cy, d = Math.sqrt(dx * dx + dy * dy) || 1, off = 0;
+          for (var i = 0; i < rings.length; i++) { var w = d - rings[i].r; if (Math.abs(w) < 40) off += Math.sin(w / 40 * Math.PI) * 7 * rings[i].a * Math.min(1, 200 / d) * (0.5 + 0.5 * Math.cos(2 * (Math.atan2(dy, dx) - ang))); }
+          bk[Math.min(3, Math.floor(Math.abs(off) / 2))].push(px + dx / d * off, py + dy / d * off);
+        }
+        for (var b = 0; b < 4; b++) { var L = bk[b]; x.fillStyle = s.col(0.18 + b * 0.25, b * 0.2); for (var j = 0; j < L.length; j += 2) x.fillRect(L[j] - 1, L[j + 1] - 1, 2, 2); }
+        for (i = rings.length - 1; i >= 0; i--) { rings[i].r += dt * m * 0.45; if (rings[i].r > M) rings.splice(i, 1); }
+        x.globalCompositeOperation = s.blend;
+        if (cyc < 0.8) {
+          for (var k = 0; k < 2; k++) {
+            var bx = cx + Math.cos(ang + k * Math.PI) * sep, by = cy + Math.sin(ang + k * Math.PI) * sep * 0.6, r = m * (0.03 + k * 0.008);
+            var gl = x.createRadialGradient(bx, by, r * 0.6, bx, by, r * 2.6); gl.addColorStop(0, s.col(0.7, 0.6)); gl.addColorStop(1, s.col(0)); x.fillStyle = gl; x.beginPath(); x.arc(bx, by, r * 2.6, 0, 6.283); x.fill();
+            x.fillStyle = s.light ? '#14121a' : '#000'; x.globalCompositeOperation = 'source-over'; x.beginPath(); x.arc(bx, by, r, 0, 6.283); x.fill(); x.globalCompositeOperation = s.blend;
+          }
+        } else {
+          var e = (cyc - 0.8) / 0.2, rr = m * 0.045, fl = x.createRadialGradient(cx, cy, 0, cx, cy, m * 0.5 * (1 - e) + rr * 2);
+          fl.addColorStop(0, s.col(1 - e, 1)); fl.addColorStop(1, s.col(0)); x.fillStyle = fl; x.fillRect(0, 0, s.w, s.h);
+          x.globalCompositeOperation = 'source-over'; x.fillStyle = s.light ? '#14121a' : '#000'; x.beginPath(); x.arc(cx, cy, rr, 0, 6.283); x.fill();
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function cosmicWeb(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, N = [], F = [], P = [];
+    function build() {
+      N = []; F = []; P = []; var n = Math.round(14 * s.density) + 6, W = s.w * 1.3, H = s.h * 1.3;
+      for (var i = 0; i < n; i++) N.push([Math.random() * W - s.w * 0.15, Math.random() * H - s.h * 0.15, 0.5 + Math.random()]);
+      for (i = 0; i < n; i++) { var dists = N.map(function (q, j) { return [Math.hypot(q[0] - N[i][0], q[1] - N[i][1]), j]; }).sort(function (a, b) { return a[0] - b[0]; }); for (var k = 1; k <= 3; k++) if (dists[k][1] > i) F.push([i, dists[k][1]]); }
+      F.forEach(function (f) { for (var k = 0; k < Math.round(70 * s.density); k++) P.push([f[0], f[1], Math.random(), (Math.random() - 0.5) * 2, Math.random()]); });
+    }
+    return {
+      resize: build,
+      frame: function (t) {
+        s.clear();
+        var px = s.mx > -1e3 ? (s.mx / s.w - 0.5) * 30 : Math.sin(t * 0.1) * 20, py = s.my > -1e3 ? (s.my / s.h - 0.5) * 30 : Math.cos(t * 0.13) * 15;
+        x.globalCompositeOperation = s.blend;
+        var bk = [[], [], []];
+        for (var i = 0; i < P.length; i++) {
+          var p = P[i], a = N[p[0]], b = N[p[1]], u = p[2], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+          var spread = (p[3] * 14) * Math.sin(u * Math.PI) + Math.sin(t * 0.3 + p[4] * 6) * 2, depth = 0.5 + p[4] * 0.5;
+          bk[Math.floor(p[4] * 3)].push(a[0] + dx * u - dy / L * spread + px * depth, a[1] + dy * u + dx / L * spread + py * depth);
+        }
+        for (var c = 0; c < 3; c++) { var B = bk[c]; x.fillStyle = s.col(0.25 + c * 0.25, c * 0.2); for (var j = 0; j < B.length; j += 2) x.fillRect(B[j], B[j + 1], 1 + c * 0.4, 1 + c * 0.4); }
+        for (i = 0; i < N.length; i++) {
+          var nx = N[i][0] + px, ny = N[i][1] + py, r = 18 * N[i][2] * (1 + 0.08 * Math.sin(t + i));
+          var g = x.createRadialGradient(nx, ny, 0, nx, ny, r * 2.5); g.addColorStop(0, s.col(0.8, 0.7)); g.addColorStop(0.3, s.col(0.25, 0.2)); g.addColorStop(1, s.col(0));
+          x.fillStyle = g; x.beginPath(); x.arc(nx, ny, r * 2.5, 0, 6.283); x.fill();
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function quasar(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, J = [], D = [];
+    for (var i = 0; i < 900; i++) D.push({ r: 1.2 + Math.pow(Math.random(), 1.5) * 2.4, a: Math.random() * 6.283 });
+    return {
+      frame: function (t, dt) {
+        s.clear();
+        var cx = s.w / 2, cy = s.h / 2, R = Math.min(s.w, s.h) * 0.06, tilt = 0.28, sq = 0.22, ct = Math.cos(tilt), sn = Math.sin(tilt);
+        var ja = -Math.PI / 2 + tilt, jx = Math.cos(ja), jy = Math.sin(ja), sp = s.over ? 2.2 : 1;
+        for (i = 0; i < Math.round(14 * s.density * sp); i++) { var side = i % 2 ? 1 : -1; J.push({ d: R * 0.6, v: (300 + Math.random() * 300) * Math.min(s.w, s.h) / 500, side: side, w: (Math.random() - 0.5) * 0.06, l: 1, ph: Math.random() * 6.283 }); }
+        var halo = x.createRadialGradient(cx, cy, 0, cx, cy, R * 9); halo.addColorStop(0, s.col(0.35, 0.4)); halo.addColorStop(1, s.col(0)); x.fillStyle = halo; x.fillRect(0, 0, s.w, s.h);
+        x.globalCompositeOperation = s.blend;
+        function disk(front) {
+          var bk = [[], [], []];
+          for (var i = 0; i < D.length; i++) { var p = D[i]; if (front) p.a += dt * 2.5 / Math.pow(p.r, 1.5); var si = Math.sin(p.a); if ((si > 0) !== front) continue; var ex = Math.cos(p.a) * p.r * R, ey = si * p.r * R * sq; bk[Math.min(2, Math.floor((3.6 - p.r) / 1.2))].push(cx + ex * ct - ey * sn, cy + ex * sn + ey * ct); }
+          for (var c = 0; c < 3; c++) { var L = bk[c]; x.fillStyle = s.col(0.3 + c * 0.3, c * 0.35); for (var j = 0; j < L.length; j += 2) x.fillRect(L[j], L[j + 1], 1.6, 1.6); }
+        }
+        disk(false);
+        for (i = J.length - 1; i >= 0; i--) {
+          var p = J[i]; p.d += p.v * dt * sp; p.l -= dt * 0.55; if (p.l <= 0) { J.splice(i, 1); continue; }
+          var wob = Math.sin(p.d * 0.02 + p.ph) * p.d * 0.03, a = p.d * p.w;
+          var px = cx + jx * p.d * p.side + (-jy) * (wob + a), py = cy + jy * p.d * p.side + jx * (wob + a);
+          x.fillStyle = s.col(p.l * 0.8, 0.5 + p.l * 0.4); var z = 1 + p.l * 2.5; x.fillRect(px - z / 2, py - z / 2, z, z);
+        }
+        var core = x.createRadialGradient(cx, cy, 0, cx, cy, R * 1.6); core.addColorStop(0, s.col(1, 1)); core.addColorStop(0.4, s.col(0.8, 0.6)); core.addColorStop(1, s.col(0));
+        x.fillStyle = core; x.beginPath(); x.arc(cx, cy, R * 1.6, 0, 6.283); x.fill();
+        disk(true);
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function exoplanetTransit(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, curve = [], acc = 0;
+    return {
+      frame: function (t, dt) {
+        s.clear();
+        var cx = s.w * 0.5, cy = s.h * 0.36, R = Math.min(s.w, s.h) * 0.2, per = 7, u = (t % per) / per, pr = R * (s.over ? 0.3 : 0.2);
+        var px = cx + (u * 2 - 1) * R * 2.2, py = cy + R * 0.25, front = u > 0.1 && u < 0.9;
+        var g = x.createRadialGradient(cx, cy, 0, cx, cy, R * 1.8); g.addColorStop(0, s.col(0.5, 0.6)); g.addColorStop(1, s.col(0)); x.fillStyle = g; x.fillRect(0, 0, s.w, s.h);
+        var sg = x.createRadialGradient(cx - R * 0.2, cy - R * 0.2, 0, cx, cy, R); sg.addColorStop(0, s.col(1, 0.95)); sg.addColorStop(0.75, s.col(1, 0.5)); sg.addColorStop(1, s.col(0.9, 0.1));
+        x.fillStyle = sg; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+        var dx = Math.abs(px - cx), ov = 0;
+        if (dx < R + pr) { var d = dx, a = Math.min(1, Math.max(0, (R + pr - d) / (2 * pr))); ov = a * (pr * pr) / (R * R); }
+        x.fillStyle = s.light ? '#1b1820' : '#08060a'; x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.fill();
+        x.strokeStyle = s.col(0.4, 0.6); x.lineWidth = 1; x.stroke();
+        acc += dt; if (acc > 0.03) { acc = 0; curve.push(1 - ov); if (curve.length > 240) curve.shift(); }
+        var gx = s.w * 0.08, gw = s.w * 0.84, gy = s.h * 0.72, gh = s.h * 0.2;
+        x.strokeStyle = s.col(0.15); x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx + gw, gy); x.moveTo(gx, gy + gh); x.lineTo(gx + gw, gy + gh); x.stroke();
+        x.fillStyle = s.col(0.55); x.font = '600 12px system-ui,sans-serif'; x.fillText('brightness', gx, gy - 8);
+        x.strokeStyle = s.col(0.95, 0.4); x.lineWidth = 2; x.beginPath();
+        for (var i = 0; i < curve.length; i++) { var qx = gx + i / 239 * gw, qy = gy + (1 - curve[i]) * gh * 6; i ? x.lineTo(qx, qy) : x.moveTo(qx, qy); }
+        x.stroke();
       }
     };
   });
@@ -2028,7 +2246,7 @@ function pulseMonitor(el, o) {
   });
 }
 
-var effects = {'black-hole': blackHole, 'spiral-galaxy': spiralGalaxy, 'warp-speed': warpSpeed, 'solar-system': solarSystem, 'morph-cloud': morphCloud, 'atom-orbit': atomOrbit, 'meteor-shower': meteorShower, 'spacetime-fabric': spacetimeFabric, 'solar-flare': solarFlare, 'eclipse': eclipse, 'ringed-planet': ringedPlanet, 'gas-giant': gasGiant, 'red-planet': redPlanet, 'ice-planet': icePlanet, 'nebula': nebula, 'pulsar': pulsar, 'binary-stars': binaryStars, 'comet-pass': cometPass, 'moon-closeup': moonCloseup, 'runner': runner, 'endless-runner': endlessRunner, 'highway-road': highwayRoad, 'city-drive': cityDrive, 'train-ride': trainRide, 'motorbike': motorbike, 'bicycle': bicycle, 'flight-path': flightPath, 'hot-air-balloons': hotAirBalloons, 'sailboat': sailboat, 'paper-planes': paperPlanes, 'cherry-blossom': cherryBlossom, 'falling-leaves': fallingLeaves, 'word-swarm': wordSwarm, 'wind-field': windField, 'constellation': constellation, 'ink-trail': inkTrail, 'boids-flock': boidsFlock, 'tesla-arcs': teslaArcs, 'aurora': aurora, 'fireflies': fireflies, 'rainfall': rainfall, 'snowfall': snowfall, 'lanterns': lanterns, 'bubbles': bubbles, 'sunburst': sunburst, 'color-drift': colorDrift, 'lava-lamp': lavaLamp, 'kaleidoscope': kaleidoscope, 'wave-lines': waveLines, 'wire-terrain': wireTerrain, 'vortex-tunnel': vortexTunnel, 'dna-helix': dnaHelix, 'spirograph': spirograph, 'pendulum-wave': pendulumWave, 'dot-field': dotField, 'ripple-grid': rippleGrid, 'spotlight-grid': spotlightGrid, 'digital-rain': digitalRain, 'hex-hive': hexHive, 'tile-wave': tileWave, 'circuit-board': circuitBoard, 'equalizer': equalizer, 'radar-sweep': radarSweep, 'pulse-monitor': pulseMonitor};
+var effects = {'black-hole': blackHole, 'spiral-galaxy': spiralGalaxy, 'warp-speed': warpSpeed, 'solar-system': solarSystem, 'morph-cloud': morphCloud, 'atom-orbit': atomOrbit, 'meteor-shower': meteorShower, 'spacetime-fabric': spacetimeFabric, 'solar-flare': solarFlare, 'eclipse': eclipse, 'ringed-planet': ringedPlanet, 'gas-giant': gasGiant, 'red-planet': redPlanet, 'ice-planet': icePlanet, 'nebula': nebula, 'pulsar': pulsar, 'binary-stars': binaryStars, 'comet-pass': cometPass, 'moon-closeup': moonCloseup, 'runner': runner, 'endless-runner': endlessRunner, 'highway-road': highwayRoad, 'city-drive': cityDrive, 'train-ride': trainRide, 'motorbike': motorbike, 'bicycle': bicycle, 'flight-path': flightPath, 'hot-air-balloons': hotAirBalloons, 'sailboat': sailboat, 'paper-planes': paperPlanes, 'cherry-blossom': cherryBlossom, 'falling-leaves': fallingLeaves, 'supernova': supernova, 'einstein-ring': einsteinRing, 'gravitational-waves': gravitationalWaves, 'cosmic-web': cosmicWeb, 'quasar': quasar, 'exoplanet-transit': exoplanetTransit, 'word-swarm': wordSwarm, 'wind-field': windField, 'constellation': constellation, 'ink-trail': inkTrail, 'boids-flock': boidsFlock, 'tesla-arcs': teslaArcs, 'aurora': aurora, 'fireflies': fireflies, 'rainfall': rainfall, 'snowfall': snowfall, 'lanterns': lanterns, 'bubbles': bubbles, 'sunburst': sunburst, 'color-drift': colorDrift, 'lava-lamp': lavaLamp, 'kaleidoscope': kaleidoscope, 'wave-lines': waveLines, 'wire-terrain': wireTerrain, 'vortex-tunnel': vortexTunnel, 'dna-helix': dnaHelix, 'spirograph': spirograph, 'pendulum-wave': pendulumWave, 'dot-field': dotField, 'ripple-grid': rippleGrid, 'spotlight-grid': spotlightGrid, 'digital-rain': digitalRain, 'hex-hive': hexHive, 'tile-wave': tileWave, 'circuit-board': circuitBoard, 'equalizer': equalizer, 'radar-sweep': radarSweep, 'pulse-monitor': pulseMonitor};
 function mount(el, effect, options) {
   var fn = effects[effect] || effects[String(effect).replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); })];
   if (!fn) throw new Error('Motionverse: unknown effect "' + effect + '"');

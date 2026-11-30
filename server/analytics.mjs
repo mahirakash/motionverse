@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const TYPES = new Set(['view', 'open', 'copy', 'tab', 'search', 'save', 'category', 'mcp_copy', 'mcp_connect', 'mcp_call']);
+const TYPES = new Set(['view', 'open', 'copy', 'tab', 'search', 'save', 'category', 'mcp_copy', 'mcp_tool', 'mcp_connect', 'mcp_call']);
 const clip = (v, n = 60) => (typeof v === 'string' ? v.slice(0, n) : undefined);
 
 async function store() {
@@ -38,8 +38,8 @@ const inc = (m, k) => { if (k) m[k] = (m[k] || 0) + 1; };
 
 export async function stats(days = 30) {
   days = Math.max(1, Math.min(90, days | 0));
-  const s = await store(), out = { days, totals: {}, daily: [], visitors: 0, topOpened: [], topCopied: [], frameworks: [], mcpEffects: [], mcpClients: [], searches: [], countries: [], referrers: [], devices: [] };
-  const vids = new Set(), opened = {}, copied = {}, fws = {}, mcpE = {}, mcpC = {}, qs = {}, cc = {}, refs = {}, dev = {};
+  const s = await store(), out = { days, totals: {}, daily: [], visitors: 0, topOpened: [], topCopied: [], frameworks: [], mcpEffects: [], mcpClients: [], mcpCopied: [], searches: [], countries: [], referrers: [], devices: [] };
+  const vids = new Set(), mcpPick = {}, opened = {}, copied = {}, fws = {}, mcpE = {}, mcpC = {}, qs = {}, cc = {}, refs = {}, dev = {};
   for (let i = days - 1; i >= 0; i--) {
     const day = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10), row = { day, views: 0, opens: 0, copies: 0, mcp: 0, visitors: 0 }, dv = new Set();
     const { blobs } = await s.list({ prefix: `ev/${day}/` });
@@ -53,12 +53,13 @@ export async function stats(days = 30) {
       if (e.type === 'copy') { row.copies++; inc(copied, e.effect); inc(fws, e.fw); }
       if (e.type === 'mcp_call') { row.mcp++; inc(mcpE, e.effect); }
       if (e.type === 'mcp_connect') inc(mcpC, e.client || 'unknown');
+      if (e.type === 'mcp_copy') inc(mcpPick, e.tool || 'claude');
       if (e.type === 'search') inc(qs, e.q);
       if (e.type === 'view') { inc(cc, e.country); inc(refs, e.ref || 'direct'); inc(dev, e.device); }
     }
     row.visitors = dv.size; out.daily.push(row);
   }
-  Object.assign(out, { visitors: vids.size, topOpened: top(opened), topCopied: top(copied), frameworks: top(fws), mcpEffects: top(mcpE), mcpClients: top(mcpC), searches: top(qs), countries: top(cc), referrers: top(refs), devices: top(dev) });
+  Object.assign(out, { visitors: vids.size, topOpened: top(opened), topCopied: top(copied), frameworks: top(fws), mcpEffects: top(mcpE), mcpClients: top(mcpC), mcpCopied: top(mcpPick), searches: top(qs), countries: top(cc), referrers: top(refs), devices: top(dev) });
   return out;
 }
 

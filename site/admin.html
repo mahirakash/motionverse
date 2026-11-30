@@ -61,6 +61,7 @@ button{background:var(--accent);border:0;font-weight:700;color:#fff;cursor:point
       <div class="panel"><h2>Copies by framework</h2><div id="fws"></div></div>
       <div class="panel"><h2>Effects requested over MCP</h2><div id="mcpE"></div></div>
       <div class="panel"><h2>MCP clients connected</h2><div id="mcpC"></div></div>
+      <div class="panel"><h2>MCP setup copied, by editor</h2><div id="mcpP"></div></div>
       <div class="panel"><h2>Searches</h2><div id="qs"></div></div>
       <div class="panel"><h2>Countries</h2><div id="cc"></div></div>
       <div class="panel"><h2>Where visitors came from</h2><div id="refs"></div></div>
@@ -101,7 +102,7 @@ async function load() {
   $('login').hidden = true; $('dash').hidden = false;
   $('kpis').innerHTML = [['Visitors', last.visitors], ['Page views', t.view || 0], ['Effects opened', t.open || 0], ['Code copied', t.copy || 0], ['MCP calls', t.mcp_call || 0], ['MCP command copied', t.mcp_copy || 0], ['Saved to favourites', t.save || 0]]
     .map(([l, v]) => `<div class="kpi"><b>${(+v).toLocaleString()}</b><span>${l}</span></div>`).join('');
-  chart(); bars('opened', last.topOpened); bars('copied', last.topCopied); bars('fws', last.frameworks); bars('mcpE', last.mcpEffects); bars('mcpC', last.mcpClients); bars('qs', last.searches); bars('cc', last.countries); bars('refs', last.referrers); bars('dev', last.devices);
+  chart(); bars('opened', last.topOpened); bars('copied', last.topCopied); bars('fws', last.frameworks); bars('mcpE', last.mcpEffects); bars('mcpC', last.mcpClients); bars('mcpP', last.mcpCopied || []); bars('qs', last.searches); bars('cc', last.countries); bars('refs', last.referrers); bars('dev', last.devices);
 }
 function signOut(msg) { key = ''; try { sessionStorage.removeItem('kk-admin'); } catch (e) {} $('dash').hidden = true; $('login').hidden = false; $('err').textContent = msg || ''; $('key').value = ''; }
 $('login').addEventListener('submit', (e) => { e.preventDefault(); key = $('key').value.trim(); if (!key) { $('err').textContent = 'Enter the admin key.'; return; } try { sessionStorage.setItem('kk-admin', key); } catch (e2) {} $('err').textContent = ''; load(); });

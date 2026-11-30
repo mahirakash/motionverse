@@ -44,5 +44,6 @@ const safe = bundle.replace(/<!--/g, '\\x3C!--').replace(/<script/g, '\\x3Cscrip
 const html = fs.readFileSync('site/template.html', 'utf8').replace('/*__BUNDLE__*/', () => safe).replace(/__SITE__/g, SITE).replace(/__N__/g, meta.length).replace(/__GITHUB__/g, GITHUB);
 fs.writeFileSync('public/index.html', html);
 fs.copyFileSync('site/admin.html', 'public/admin.html');
+mk('public/icons'); fs.readdirSync('site/icons').filter((f) => f.endsWith('.svg') || f.endsWith('.png')).forEach((f) => fs.copyFileSync('site/icons/' + f, 'public/icons/' + f));
 fs.writeFileSync('public/robots.txt', 'User-agent: *\nDisallow: /admin.html\nDisallow: /api/\n\n# Please use the open-source repo instead of scraping the site\nUser-agent: GPTBot\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: Google-Extended\nDisallow: /\n');
 console.log(`built ${meta.length} effects → dist/, public/, mcp/data.mjs`);
