@@ -1,0 +1,65 @@
+{
+  "name": "motionverse",
+  "version": "0.1.0",
+  "description": "Free, dependency-free animated canvas backgrounds for any website \u2014 HTML, React, Next.js, Vue, Svelte, Angular \u2014 with an MCP server for AI editors.",
+  "license": "MIT",
+  "author": "Mahir Abrar Akash",
+  "type": "module",
+  "main": "dist/motionverse.esm.js",
+  "module": "dist/motionverse.esm.js",
+  "unpkg": "dist/motionverse.min.js",
+  "jsdelivr": "dist/motionverse.min.js",
+  "exports": {
+    ".": "./dist/motionverse.esm.js",
+    "./react": "./react/index.js",
+    "./vue": "./vue/index.js",
+    "./svelte": "./svelte/index.js",
+    "./browser": "./dist/motionverse.min.js"
+  },
+  "bin": {
+    "motionverse": "mcp/stdio.mjs"
+  },
+  "files": [
+    "dist",
+    "react",
+    "vue",
+    "svelte",
+    "mcp",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=17",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "animation",
+    "background",
+    "canvas",
+    "hero",
+    "particles",
+    "react",
+    "vue",
+    "svelte",
+    "nextjs",
+    "mcp",
+    "webflow"
+  ],
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "@netlify/blobs": "^8.1.0"
+  }
+}

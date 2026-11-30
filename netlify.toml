@@ -1,0 +1,9 @@
+[build]
+  command = "node build.cjs"
+  publish = "public"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/r/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
