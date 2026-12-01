@@ -294,7 +294,7 @@ function showView(v, postSlug) {
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'blog') {
     const p = POSTS.find(z => z.slug === postSlug);
-    if (p) $('v-blog').innerHTML = `<article class="page wrap"><a class="crumb" href="#blog">← All posts</a><header class="post-head"><h1>${esc(p.title)}</h1><p class="meta-line">${p.date} · ${p.read} read · by ${ME.name}</p></header><div class="post-art" data-fx="${p.fx}"></div><div class="prose">${p.body}</div><p class="prose" style="margin-top:28px"><a href="#${p.fx}">Open the ${esc(fxById(p.fx).name)} effect</a></p></article>`;
+    if (p) $('v-blog').innerHTML = `<article class="page wrap"><a class="crumb" href="#blog">← All posts</a><div class="post-head"><h1>${esc(p.title)}</h1><p class="meta-line">${p.date} · ${p.read} read · by ${ME.name}</p></div><div class="post-art" data-fx="${p.fx}"></div><div class="prose">${p.body}</div><p class="prose" style="margin-top:28px"><a href="#${p.fx}">Open the ${esc(fxById(p.fx).name)} effect</a></p></article>`;
     else $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p><div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><span class="pc-body"><small>${p.date} · ${p.read} read</small><b>${esc(p.title)}</b><span class="pc-go">Read guide <i aria-hidden="true">→</i></span></span></a>`).join('')}</div></div>`;
     mountArt($('v-blog'));
   }
