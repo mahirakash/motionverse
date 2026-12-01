@@ -414,6 +414,10 @@ header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(
 .site.in .site-hero,.site.in .site-nav{animation:siteIn .5s ease-out both}
 @keyframes siteIn{from{opacity:0;transform:translateY(8px)}}
 .site-bg{position:absolute;inset:0}
+.site.side .site-bg{left:38%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.site.side::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 55%,color-mix(in srgb,var(--sacc) 14%,transparent),transparent 70%);pointer-events:none}
+.site.side .site-hero{max-width:46%}
+.site.side .site-hero h3{font-size:clamp(22px,4vw,56px)}
 .site-nav{position:relative;display:flex;align-items:center;gap:clamp(10px,2.4vw,32px);padding:clamp(12px,2.2vw,26px) clamp(14px,3.4vw,44px);font-size:clamp(10px,1.1vw,14px)}
 .site-nav b{font-size:clamp(13px,1.5vw,19px)}
 .site-nav #dLinks{display:flex;gap:clamp(10px,2vw,26px);margin-left:auto;opacity:.75}
@@ -431,7 +435,7 @@ header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(
 .mx-dots button[aria-current=true]::before{background:var(--accent);width:22px;border-radius:999px}
 .mcpsec .mcp-foot{max-width:1080px;margin:28px auto 0}
 @media(max-width:1180px){.mx-nav.prev{left:6px}.mx-nav.next{right:6px}}
-@media(max-width:640px){.site{aspect-ratio:4/5}.site-hero{max-width:100%}.site-nav #dLinks{display:none}.site-nav em{margin-left:auto}.mx-nav{width:40px;height:40px;font-size:22px}.avatar{display:none}}
+@media(max-width:640px){.site{aspect-ratio:4/5}.site-hero,.site.side .site-hero{max-width:100%}.site.side .site-bg{left:0;top:42%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 25%);mask-image:linear-gradient(180deg,transparent 0,#000 25%)}.site-nav #dLinks{display:none}.site-nav em{margin-left:auto}.mx-nav{display:none}.mx-dots button{width:36px;height:36px}.avatar{display:none}}
 .site-foot{position:relative;overflow:hidden}
 .site-foot>*:not(.foot-bg){position:relative;z-index:1}
 .foot-bg{position:absolute;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%);pointer-events:none}

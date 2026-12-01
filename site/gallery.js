@@ -173,9 +173,9 @@ function editorIcon(k, mono) { return `<span class="mono">${mono}</span><img src
 const DEMOS = [
   { fx: 'aurora', color: '#7dd3c0', bg: '#0b1512', ink: '#eafaf5', accent: '#7dd3c0', brand: 'Quill', links: ['Product', 'Templates', 'Pricing'], cta: 'Start writing',
     prompt: 'Add a calm aurora behind the hero of my note-taking app. Keep it subtle.', h: 'Notes that write themselves.', p: 'Quill turns meetings, voice memos and links into clean notes you can actually find later.', fw: 'next' },
-  { fx: 'wind-farm', color: '#e6edf3', bg: '#0b1118', ink: '#f2f6fa', accent: '#9fd3ff', brand: 'Northwind', links: ['Projects', 'Impact', 'Careers'], cta: 'Get a quote',
+  { fx: 'wind-farm', side: 1, color: '#e6edf3', bg: '#0b1118', ink: '#f2f6fa', accent: '#9fd3ff', brand: 'Northwind', links: ['Projects', 'Impact', 'Careers'], cta: 'Get a quote',
     prompt: 'My energy startup homepage needs a wind turbine background, dark and calm.', h: 'Clean power, around the clock.', p: 'Offshore wind for cities and factories, from planning to the first kilowatt.', fw: 'react' },
-  { fx: 'spiral-galaxy', color: '#b69cff', bg: '#0e0b18', ink: '#f3efff', accent: '#b69cff', brand: 'Orbit', links: ['Features', 'Changelog', 'Docs'], cta: 'Join the waitlist',
+  { fx: 'spiral-galaxy', side: 1, color: '#b69cff', bg: '#0e0b18', ink: '#f3efff', accent: '#b69cff', brand: 'Orbit', links: ['Features', 'Changelog', 'Docs'], cta: 'Join the waitlist',
     prompt: 'Put a slowly spinning galaxy behind our launch page, in purple.', h: 'Launch day is closer than it looks.', p: 'Orbit plans your release, writes the notes and tells your users when it ships.', fw: 'html' }
 ];
 $('mcp').innerHTML = `<div class="mx-head">
@@ -216,7 +216,7 @@ function showDemo(i) {
   $('dUrl').textContent = d.brand.toLowerCase() + '.com';
   $('dBrand').textContent = d.brand; $('dLinks').innerHTML = d.links.map(l => `<span>${l}</span>`).join(''); $('dCta').textContent = d.cta; $('dCta2').textContent = d.cta;
   $('dH').textContent = d.h; $('dP').textContent = d.p;
-  const s = $('dSite'); s.style.setProperty('--sbg', d.bg); s.style.setProperty('--sink', d.ink); s.style.setProperty('--sacc', d.accent);
+  const s = $('dSite'); s.classList.toggle('side', !!d.side); s.style.setProperty('--sbg', d.bg); s.style.setProperty('--sink', d.ink); s.style.setProperty('--sacc', d.accent);
   document.querySelectorAll('#dDots button').forEach((b, k) => b.setAttribute('aria-current', k === demoI));
   if (demoKill) { try { (demoKill.destroy || demoKill)(); } catch (e) { } demoKill = null; } $('dBg').innerHTML = '';
   if (demoOn) { s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); try { demoKill = f.run($('dBg'), { color: d.color, bg: d.bg, speed: 0.9, density: 1 }); } catch (e) { } }
