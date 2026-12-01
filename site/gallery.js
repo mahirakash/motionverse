@@ -152,7 +152,7 @@ let tt = 0; function toast(m) { const t = $('toast'); t.textContent = m; t.class
 
 /* ---------- pages: MCP, About, Blog ---------- */
 const ME = {
-  name: 'Mahir Abrar Akash', site: 'https://www.mahir.design', photo: 'https://www.mahir.design/assets/img/hero-mahir.webp',
+  name: 'Mahir Abrar Akash', site: 'https://www.mahir.design', photo: '__MAHIR_PHOTO__',
   support: '', // set to your Ko-fi / Polar / Patreon link to show a support button on the About page
   links: [
     ['LinkedIn', 'in/mahirakash', 'https://www.linkedin.com/in/mahirakash', 'in'],
@@ -258,12 +258,12 @@ const POSTS = [
 ];
 
 $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p>
-<div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><b>${esc(p.title)}</b><span>${p.date} · ${p.read} read</span></a>`).join('')}</div></div>`;
+<div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><span class="pc-body"><small>${p.date} · ${p.read} read</small><b>${esc(p.title)}</b><span class="pc-go">Read guide <i aria-hidden="true">→</i></span></span></a>`).join('')}</div></div>`;
 
 $('v-about').innerHTML = `<div class="page wrap">
   <section class="about-hero">
     <div class="about-me">
-      <figure class="about-photo"><span class="ini">MA</span><img src="${ME.photo}" alt="${ME.name}" loading="lazy" onerror="this.remove()"></figure>
+      <p class="about-kicker">Product designer · Bangladesh</p>
       <h1>Hi, I'm Mahir.</h1>
       <p class="about-bio">Product designer from Bangladesh, working with teams in the US. I build Motionverse in the evenings: ${FX.length} free, open-source backgrounds for any stack, with an MCP server so your AI editor can add them for you.</p>
       <div class="about-cta">
@@ -271,6 +271,7 @@ $('v-about').innerHTML = `<div class="page wrap">
         ${ME.support ? `<a href="${ME.support}" target="_blank" rel="noopener">Support the project</a>` : ''}
       </div>
     </div>
+    <img class="about-portrait" src="${ME.photo}" alt="${ME.name}">
     <div class="about-scene" data-fx="wind-farm" data-color="#dfe3ea" data-bg="#0d1014" role="img" aria-label="Wind turbines turning over a calm sea"></div>
   </section>
   <section class="psec stats" aria-label="Library in numbers">
@@ -294,7 +295,7 @@ function showView(v, postSlug) {
   if (v === 'blog') {
     const p = POSTS.find(z => z.slug === postSlug);
     if (p) $('v-blog').innerHTML = `<article class="page wrap"><a class="crumb" href="#blog">← All posts</a><header class="post-head"><h1>${esc(p.title)}</h1><p class="meta-line">${p.date} · ${p.read} read · by ${ME.name}</p></header><div class="post-art" data-fx="${p.fx}"></div><div class="prose">${p.body}</div><p class="prose" style="margin-top:28px"><a href="#${p.fx}">Open the ${esc(fxById(p.fx).name)} effect</a></p></article>`;
-    else $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p><div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><b>${esc(p.title)}</b><span>${p.date} · ${p.read} read</span></a>`).join('')}</div></div>`;
+    else $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Short guides on adding motion to real sites.</p><div class="posts psec">${POSTS.map(p => `<a class="post-card" href="#blog-${p.slug}"><span class="pc-art" data-fx="${p.fx}"></span><span class="pc-body"><small>${p.date} · ${p.read} read</small><b>${esc(p.title)}</b><span class="pc-go">Read guide <i aria-hidden="true">→</i></span></span></a>`).join('')}</div></div>`;
     mountArt($('v-blog'));
   }
   if (v === 'about') mountArt($('v-about'));

@@ -38,7 +38,7 @@ const items = meta.map((f) => {
 fs.writeFileSync('public/registry.json', JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'motionverse', homepage: SITE, items }, null, 1));
 fs.writeFileSync('public/r/registry.json', JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'motionverse', homepage: SITE, items }, null, 1));
 
-const gallery = fs.readFileSync('site/gallery.js', 'utf8');
+const gallery = fs.readFileSync('site/gallery.js', 'utf8').replace(/__MAHIR_PHOTO__/g, 'data:image/webp;base64,' + fs.readFileSync('site/img/mahir.webp').toString('base64'));
 const bundle = `${core}\n\n${allSrc}\n\n${snipSrc}\n\nvar KK_META = ${JSON.stringify(pub)};\nvar KK_SITE = ${JSON.stringify(SITE)}, KK_PKG = ${JSON.stringify(PKG)};\n\n${gallery}`;
 const safe = bundle.replace(/<!--/g, '\\x3C!--').replace(/<script/g, '\\x3Cscript').replace(/<\/script/g, '\\x3C/script');
 const html = fs.readFileSync('site/template.html', 'utf8').replace('/*__BUNDLE__*/', () => safe).replace(/__SITE__/g, SITE).replace(/__N__/g, meta.length).replace(/__GITHUB__/g, GITHUB);
