@@ -5,112 +5,270 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Motionverse admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121014;--card:#1b181d;--line:#2d2830;--ink:#f3eff2;--muted:#a69ea6;--accent:#ff385c;--blush:#f2a7b4}
+:root{color-scheme:dark;--bg:#100e12;--card:#18151b;--card2:#1e1a21;--line:#2a252e;--ink:#f4f0f3;--muted:#9d949d;--accent:#ff385c;--blush:#f2a7b4;--good:#3ddc84;--bad:#ff7a8e;--c1:#ff385c;--c2:#f2a7b4;--c3:#8ab4ff;--c4:#3ddc84}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
-.wrap{max-width:1280px;margin:0 auto;padding:24px clamp(16px,3vw,40px) 64px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-h1{font-size:24px;margin:0;flex:1}
-h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
-select,input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
-button{background:var(--accent);border:0;font-weight:700;color:#fff;cursor:pointer}
-.login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.login input{width:100%;margin:12px 0}
-.login button{width:100%}
-.err{color:#ff8a9e;min-height:22px;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.kpi span{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.wide{grid-column:1/-1}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.bar{position:relative;height:28px;border-radius:8px;background:#241f26;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,56,92,.55),rgba(242,167,180,.55));border-radius:8px}
-.bar em{position:relative;font-style:normal;padding:0 10px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.row .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-.chart{height:220px;position:relative}
-.chart svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.empty{color:var(--muted);font-size:14px}
-.note{color:var(--muted);font-size:13px;margin-top:20px}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(255,56,92,.10),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--accent);text-decoration:none}
+.logo svg{width:28px;height:28px}
+/* sign in */
+.signin{min-height:100vh;display:grid;place-items:center;padding:24px}
+.sbox{width:min(400px,100%);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sbox h1{font-size:26px;letter-spacing:-.02em;margin:22px 0 6px}
+.sbox p{color:var(--muted);margin:0 0 22px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.field{position:relative}
+.field input{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0f0d11}
+.field input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(255,56,92,.2)}
+.eye{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:10px;font-size:13px;font-weight:600}
+.primary{width:100%;height:50px;margin-top:22px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.primary[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-size:14px;min-height:21px;margin-top:12px}
+/* app */
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(16,14,18,.72);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.sp{flex:1}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--muted);height:36px;padding:0 14px;border-radius:9px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ghost{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.ghost:hover{border-color:#3a333e}
+.updated{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 64px}
+.hello{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hello h1{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kpi{position:relative;overflow:hidden}
+.kpi .lb{color:var(--muted);font-size:14px;font-weight:500}
+.kpi b{display:block;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.chg{font-size:13px;font-weight:600}
+.chg.up{color:var(--good)}.chg.down{color:var(--bad)}.chg.flat{color:var(--muted)}
+.kpi svg{display:block;width:100%;height:36px;margin-top:10px}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:1000px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
+.card h2{font-size:16px;margin:0;letter-spacing:-.01em}
+.card .sub{color:var(--muted);font-size:13px;margin:2px 0 14px}
+.chart{position:relative;height:260px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.legend button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;border-radius:999px;padding:0 12px;height:34px;color:var(--ink);font-size:13px;cursor:pointer}
+.legend button[aria-pressed=false]{opacity:.45}
+.legend i{width:10px;height:10px;border-radius:3px}
+.tip{position:absolute;pointer-events:none;background:#0c0a0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.04);font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+th:not(:first-child),td:not(:first-child){text-align:right}
+.tbl{max-height:420px;overflow:auto;margin:0 -8px}
+.pill{display:inline-block;min-width:44px;padding:2px 8px;border-radius:999px;background:rgba(255,56,92,.12);color:var(--blush);font-size:12px;font-weight:700;text-align:center}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0}
+.bars .b{position:relative;height:30px;border-radius:9px;background:#221e25;overflow:hidden}
+.bars .b i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,rgba(255,56,92,.6),rgba(242,167,180,.45))}
+.bars .b em{position:relative;display:block;font-style:normal;line-height:30px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.bars .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.feed li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.feed .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);font-size:15px}
+.feed .tx{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .tx small{display:block;color:var(--muted);font-size:12px}
+.feed time{color:var(--muted);font-size:12px}
+.empty{color:var(--muted);font-size:14px;padding:18px 0}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--good);font-size:12px;font-weight:700}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.skel{opacity:.4}
+@media(max-width:640px){.top .in{gap:8px}.updated,.tag{display:none}.seg{order:5;width:100%;display:flex}.seg button{flex:1}.ghost{height:40px;padding:0 12px}.hello{margin-bottom:14px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <form class="login" id="login" hidden>
-    <h1>Motionverse admin</h1>
-    <p class="empty">Enter the admin key set as <code>MOTIONVERSE_ADMIN_KEY</code> on Netlify.</p>
-    <input id="key" type="password" autocomplete="current-password" placeholder="Admin key" aria-label="Admin key">
-    <button>Open dashboard</button>
+<section class="signin" id="signin">
+  <form class="sbox" id="form" autocomplete="on" novalidate>
+    <span class="logo"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg>motionverse</span>
+    <h1>Sign in to admin</h1>
+    <p>See who is browsing, copying and using the MCP server.</p>
+    <label for="user">Admin ID</label>
+    <div class="field"><input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <label for="pass">Password</label>
+    <div class="field"><input id="pass" name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Show password">Show</button></div>
+    <button class="primary" id="go" type="submit">Sign in</button>
     <div class="err" id="err" role="alert"></div>
   </form>
-  <main id="dash" hidden>
-    <header><h1>Motionverse usage</h1>
-      <select id="days" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
-      <button type="button" id="out" style="background:var(--card);border:1px solid var(--line)">Sign out</button></header>
+</section>
+
+<div id="app" hidden>
+  <div class="top"><div class="in">
+    <a class="logo" href="/" aria-label="Back to the site"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 16 16)"/></svg>motionverse</a>
+    <span class="tag">Admin</span>
+    <span class="sp"></span>
+    <span class="updated" id="updated"></span>
+    <div class="seg" role="group" aria-label="Date range"><button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button></div>
+    <button class="ghost" id="refresh">Refresh</button>
+    <button class="ghost" id="out">Sign out</button>
+  </div></div>
+  <main>
+    <div class="hello"><div><h1 id="greet">Overview</h1><p id="range"></p></div><span class="sp"></span><span class="live">Auto-refreshing</span></div>
     <section class="kpis" id="kpis"></section>
-    <section class="grid">
-      <div class="panel wide"><h2>Daily activity</h2><div class="chart" id="chart"></div><div class="legend"><span><i style="background:#ff385c"></i>Copies</span><span><i style="background:#f2a7b4"></i>Effect opens</span><span><i style="background:#8fd3ff"></i>MCP calls</span></div></div>
-      <div class="panel"><h2>Most opened effects</h2><div id="opened"></div></div>
-      <div class="panel"><h2>Most copied effects</h2><div id="copied"></div></div>
-      <div class="panel"><h2>Copies by framework</h2><div id="fws"></div></div>
-      <div class="panel"><h2>Effects requested over MCP</h2><div id="mcpE"></div></div>
-      <div class="panel"><h2>MCP clients connected</h2><div id="mcpC"></div></div>
-      <div class="panel"><h2>MCP setup copied, by editor</h2><div id="mcpP"></div></div>
-      <div class="panel"><h2>Searches</h2><div id="qs"></div></div>
-      <div class="panel"><h2>Countries</h2><div id="cc"></div></div>
-      <div class="panel"><h2>Where visitors came from</h2><div id="refs"></div></div>
-      <div class="panel"><h2>Devices</h2><div id="dev"></div></div>
-    </section>
-    <p class="note">Anonymous data only: a random visitor ID per browser, country and device type. No names, emails or IP addresses are stored.</p>
+    <div class="row2">
+      <section class="card"><h2>Activity by day</h2><p class="sub">Tap a series to show or hide it.</p><div class="chart" id="chart"><div class="tip" id="tip"></div></div><div class="legend" id="legend"></div></section>
+      <section class="card"><h2>Live activity</h2><p class="sub">The latest 40 actions on the site and MCP.</p><ul class="feed" id="feed"></ul></section>
+    </div>
+    <div class="row2">
+      <section class="card"><h2>Effects</h2><p class="sub">Which effects people open, copy and pull through MCP.</p><div class="tbl"><table><thead><tr><th>Effect</th><th>Opened</th><th>Copied</th><th>MCP</th><th>Saved</th><th>Copy rate</th></tr></thead><tbody id="fx"></tbody></table></div></section>
+      <section class="card"><h2>Copied as</h2><p class="sub">Framework chosen when copying code.</p><div class="bars" id="fws"></div></section>
+    </div>
+    <div class="row3">
+      <section class="card"><h2>MCP setup copied</h2><p class="sub">By editor, from the MCP page.</p><div class="bars" id="mcpCopied"></div></section>
+      <section class="card"><h2>MCP clients</h2><p class="sub">Editors that connected to the server.</p><div class="bars" id="mcpClients"></div></section>
+      <section class="card"><h2>Searches</h2><p class="sub">What people typed in search.</p><div class="bars" id="searches"></div></section>
+      <section class="card"><h2>Countries</h2><p class="sub">From page views.</p><div class="bars" id="countries"></div></section>
+      <section class="card"><h2>Referrers</h2><p class="sub">Where visitors came from.</p><div class="bars" id="referrers"></div></section>
+      <section class="card"><h2>Devices</h2><p class="sub">Desktop or mobile.</p><div class="bars" id="devices"></div></section>
+    </div>
   </main>
 </div>
+
 <script>
-{
-const $ = (id) => document.getElementById(id);
-const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let key = ''; try { key = sessionStorage.getItem('kk-admin') || ''; } catch (e) {}
-function bars(el, rows) {
-  if (!rows.length) { $(el).innerHTML = '<p class="empty">No data yet.</p>'; return; }
-  const max = Math.max(...rows.map((r) => r[1]));
-  $(el).innerHTML = rows.map(([k, n]) => `<div class="row"><div class="bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${esc(k)}</em></div><span class="n">${n.toLocaleString()}</span></div>`).join('');
-}
-let last = null;
-function chart() {
-  const el = $('chart'), d = last.daily, W = el.clientWidth, H = el.clientHeight, pad = 26, n = d.length, bw = (W - pad) / n;
-  const max = Math.max(1, ...d.map((r) => Math.max(r.copies, r.opens, r.mcp)));
-  const y = (v) => H - 20 - (v / max) * (H - 34);
-  let s = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W}" y1="${H - 20}" y2="${H - 20}" stroke="#2d2830"/>`;
-  s += `<text x="0" y="${y(max) + 4}" fill="#a69ea6" font-size="11">${max}</text>`;
-  d.forEach((r, i) => {
-    const x0 = pad + i * bw, w = Math.max(1, bw / 3 - 1);
-    [['copies', '#ff385c'], ['opens', '#f2a7b4'], ['mcp', '#8fd3ff']].forEach(([k, c], j) => { const v = r[k]; if (v) s += `<rect x="${x0 + j * (w + 1)}" y="${y(v)}" width="${w}" height="${H - 20 - y(v)}" rx="1.5" fill="${c}"><title>${r.day} ${k}: ${v}</title></rect>`; });
-    if (n <= 31 ? i % Math.ceil(n / 8) === 0 : i % 15 === 0) s += `<text x="${x0}" y="${H - 4}" fill="#a69ea6" font-size="11">${r.day.slice(5)}</text>`;
-  });
-  el.innerHTML = s + '</svg>';
-}
-async function load() {
-  const r = await fetch('/api/stats?days=' + $('days').value, { headers: { 'x-admin-key': key } });
-  if (r.status === 401) { signOut('That key is not correct. Check MOTIONVERSE_ADMIN_KEY on Netlify.'); return; }
-  if (!r.ok) { signOut('Could not load stats (' + r.status + '). Try again in a moment.'); return; }
-  last = await r.json(); const t = last.totals;
-  $('login').hidden = true; $('dash').hidden = false;
-  $('kpis').innerHTML = [['Visitors', last.visitors], ['Page views', t.view || 0], ['Effects opened', t.open || 0], ['Code copied', t.copy || 0], ['MCP calls', t.mcp_call || 0], ['MCP command copied', t.mcp_copy || 0], ['Saved to favourites', t.save || 0]]
-    .map(([l, v]) => `<div class="kpi"><b>${(+v).toLocaleString()}</b><span>${l}</span></div>`).join('');
-  chart(); bars('opened', last.topOpened); bars('copied', last.topCopied); bars('fws', last.frameworks); bars('mcpE', last.mcpEffects); bars('mcpC', last.mcpClients); bars('mcpP', last.mcpCopied || []); bars('qs', last.searches); bars('cc', last.countries); bars('refs', last.referrers); bars('dev', last.devices);
-}
-function signOut(msg) { key = ''; try { sessionStorage.removeItem('kk-admin'); } catch (e) {} $('dash').hidden = true; $('login').hidden = false; $('err').textContent = msg || ''; $('key').value = ''; }
-$('login').addEventListener('submit', (e) => { e.preventDefault(); key = $('key').value.trim(); if (!key) { $('err').textContent = 'Enter the admin key.'; return; } try { sessionStorage.setItem('kk-admin', key); } catch (e2) {} $('err').textContent = ''; load(); });
-$('days').addEventListener('change', load);
-$('out').addEventListener('click', () => signOut());
-new ResizeObserver(() => last && chart()).observe($('chart'));
-key ? load() : ($('login').hidden = false);
-}
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (n) => (n || 0).toLocaleString();
+  let token = '', days = 30, data = null, timer = 0;
+  const SERIES = [['views', 'Page views', 'var(--c2)'], ['visitors', 'Visitors', 'var(--c3)'], ['opens', 'Opened', 'var(--c1)'], ['copies', 'Copied', 'var(--c4)'], ['mcp', 'MCP calls', '#c9a7ff']];
+  const on = { views: true, visitors: true, opens: true, copies: true, mcp: true };
+  try { token = sessionStorage.getItem('mv-admin') || ''; days = +(localStorage.getItem('mv-days') || 30); } catch (e) { }
+
+  $('eye').onclick = () => { const p = $('pass'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('eye').textContent = show ? 'Hide' : 'Show'; $('eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password'); };
+  $('form').onsubmit = async (e) => {
+    e.preventDefault(); $('err').textContent = '';
+    const user = $('user').value.trim(), pass = $('pass').value;
+    if (!user || !pass) { $('err').textContent = 'Enter your admin ID and password.'; return; }
+    $('go').disabled = true; $('go').textContent = 'Signing in…';
+    try {
+      const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user, pass }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Could not sign in.');
+      token = j.token; try { sessionStorage.setItem('mv-admin', token); } catch (e) { }
+      $('pass').value = ''; show();
+    } catch (er) { $('err').textContent = er.message === 'Failed to fetch' ? 'Could not reach the server. Check your connection.' : er.message; }
+    $('go').disabled = false; $('go').textContent = 'Sign in';
+  };
+  $('out').onclick = () => { token = ''; try { sessionStorage.removeItem('mv-admin'); } catch (e) { } clearInterval(timer); $('app').hidden = true; $('signin').hidden = false; $('user').focus(); };
+  $('refresh').onclick = () => load();
+  document.querySelectorAll('.seg button').forEach((b) => { b.setAttribute('aria-pressed', +b.dataset.d === days); b.onclick = () => { days = +b.dataset.d; try { localStorage.setItem('mv-days', days); } catch (e) { } document.querySelectorAll('.seg button').forEach((z) => z.setAttribute('aria-pressed', z === b)); load(); }; });
+
+  function show() { $('signin').hidden = true; $('app').hidden = false; load(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 60000); }
+
+  async function load(quiet) {
+    if (!quiet) document.querySelector('main').classList.add('skel');
+    try {
+      const r = await fetch('/api/stats?days=' + days, { headers: { authorization: 'Bearer ' + token } });
+      if (r.status === 401) { $('out').click(); $('err').textContent = 'Your session ended. Please sign in again.'; return; }
+      data = await r.json(); render();
+      $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    } catch (e) { $('updated').textContent = 'Could not load. Retrying in a minute.'; }
+    document.querySelector('main').classList.remove('skel');
+  }
+
+  function spark(vals, color) {
+    const w = 200, h = 36, mx = Math.max(1, ...vals), st = w / Math.max(1, vals.length - 1);
+    const pts = vals.map((v, i) => [i * st, h - 3 - (v / mx) * (h - 6)]);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L ${w} ${h} L 0 ${h} Z" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function change(k) {
+    const p = data.prev && data.prev[k]; if (!p) return '';
+    const [a, b] = p; if (!a && !b) return '<span class="chg flat">No activity yet</span>';
+    if (!a) return '<span class="chg up">New this period</span>';
+    const pc = Math.round((b - a) / a * 100);
+    return `<span class="chg ${pc > 0 ? 'up' : pc < 0 ? 'down' : 'flat'}">${pc > 0 ? '↑' : pc < 0 ? '↓' : ''} ${Math.abs(pc)}% vs earlier half</span>`;
+  }
+  function bars(id, list, label) {
+    const el = $(id);
+    if (!list || !list.length) { el.innerHTML = '<p class="empty">Nothing yet.</p>'; return; }
+    const mx = list[0][1] || 1;
+    el.innerHTML = list.map(([k, n]) => `<div class="r"><div class="b"><i style="width:${Math.max(4, n / mx * 100)}%"></i><em>${esc(label ? label(k) : k)}</em></div><span class="n">${fmt(n)}</span></div>`).join('');
+  }
+  const EDITOR = { claude: 'Claude Code', cursor: 'Cursor', codex: 'Codex', windsurf: 'Windsurf', vscode: 'VS Code', gemini: 'Gemini CLI' };
+  const FW = { html: 'HTML', react: 'React', next: 'Next.js', vue: 'Vue', svelte: 'Svelte', wc: 'Web component', npm: 'npm', mcp: 'MCP' };
+  const nice = (id) => String(id || '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  function ago(t) { const s = Math.round((Date.now() - t) / 1000); if (s < 60) return 'just now'; if (s < 3600) return Math.round(s / 60) + 'm ago'; if (s < 86400) return Math.round(s / 3600) + 'h ago'; return Math.round(s / 86400) + 'd ago'; }
+  function feedLine(e) {
+    const where = [e.country, e.device].filter(Boolean).join(' · ');
+    switch (e.type) {
+      case 'view': return ['👀', 'Someone visited the site', where];
+      case 'open': return ['▶', 'Opened ' + nice(e.effect), where];
+      case 'copy': return ['⧉', 'Copied ' + nice(e.effect) + (e.fw ? ' as ' + (FW[e.fw] || e.fw) : ''), where];
+      case 'save': return ['♡', 'Saved ' + nice(e.effect), where];
+      case 'search': return ['⌕', 'Searched “' + (e.q || '') + '”', where];
+      case 'category': return ['▦', 'Filtered by a category', where];
+      case 'tab': return ['⇄', 'Switched code tab', where];
+      case 'mcp_copy': return ['⚡', 'Copied MCP setup for ' + (EDITOR[e.tool] || e.tool || 'an editor'), where];
+      case 'mcp_tool': return ['⚡', 'Looked at MCP setup for ' + (EDITOR[e.tool] || e.tool || 'an editor'), where];
+      case 'mcp_connect': return ['🔌', (e.client || 'An editor') + ' connected to MCP', ''];
+      case 'mcp_call': return ['✦', 'MCP sent ' + nice(e.effect) + (e.fw ? ' for ' + (FW[e.fw] || e.fw) : ''), e.client || ''];
+      default: return ['•', e.type, where];
+    }
+  }
+
+  function chart() {
+    const el = $('chart'), D = data.daily, W = el.clientWidth || 600, H = el.clientHeight || 260, pl = 36, pb = 24, pt = 8;
+    const act = SERIES.filter((s) => on[s[0]]), mx = Math.max(1, ...D.flatMap((r) => act.map((s) => r[s[0]])));
+    const step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step, xs = (i) => pl + i * (W - pl - 8) / Math.max(1, D.length - 1), ys = (v) => pt + (H - pt - pb) * (1 - v / top);
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = top * k / 4, y = ys(v); g += `<line x1="${pl}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)"/><text x="${pl - 8}" y="${y + 4}" fill="#9d949d" font-size="11" text-anchor="end">${Math.round(v)}</text>`; }
+    const every = Math.ceil(D.length / 7);
+    D.forEach((r, i) => { if (i % every === 0 || i === D.length - 1) g += `<text x="${xs(i)}" y="${H - 6}" fill="#9d949d" font-size="11" text-anchor="middle">${new Date(r.day + 'T00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })}</text>`; });
+    act.forEach(([k, , c]) => { const d = D.map((r, i) => (i ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(r[k]).toFixed(1)).join(' '); g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`; });
+    g += `<line id="cur" x1="0" x2="0" y1="${pt}" y2="${H - pb}" stroke="rgba(255,255,255,.25)" visibility="hidden"/><rect x="${pl}" y="0" width="${W - pl}" height="${H}" fill="transparent" id="hit"/>`;
+    el.querySelector('svg') && el.querySelector('svg').remove();
+    el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily activity chart">${g}</svg>`);
+    const hit = el.querySelector('#hit'), cur = el.querySelector('#cur'), tip = $('tip');
+    const move = (ev) => {
+      const b = el.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - b.left;
+      const i = Math.max(0, Math.min(D.length - 1, Math.round((px - pl) / ((W - pl - 8) / Math.max(1, D.length - 1)))));
+      cur.setAttribute('x1', xs(i)); cur.setAttribute('x2', xs(i)); cur.setAttribute('visibility', 'visible');
+      tip.style.display = 'block'; tip.style.left = xs(i) + 'px'; tip.style.top = '30px';
+      tip.innerHTML = `<b>${new Date(D[i].day + 'T00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}</b><br>` + act.map(([k, n]) => `${n}: ${fmt(D[i][k])}`).join('<br>');
+    };
+    hit.addEventListener('mousemove', move); hit.addEventListener('touchstart', move, { passive: true });
+    hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); });
+  }
+
+  function render() {
+    const T = data.totals || {}, D = data.daily || [];
+    $('range').textContent = `Last ${data.days} days · ${new Date(D[0].day + 'T00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })} to ${new Date(D[D.length - 1].day + 'T00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })}`;
+    const K = [['Visitors', data.visitors, 'visitors', 'var(--c3)'], ['Page views', T.view, 'views', 'var(--c2)'], ['Effects opened', T.open, 'opens', 'var(--c1)'], ['Code copied', T.copy, 'copies', 'var(--c4)'], ['MCP calls', T.mcp_call, 'mcp', '#c9a7ff']];
+    $('kpis').innerHTML = K.map(([l, v, k, c]) => `<div class="card kpi"><div class="lb">${l}</div><b>${fmt(v)}</b>${change(k)}${spark(D.map((r) => r[k]), c)}</div>`).join('');
+    $('legend').innerHTML = SERIES.map(([k, n, c]) => `<button data-k="${k}" aria-pressed="${on[k]}"><i style="background:${c}"></i>${n}</button>`).join('');
+    $('legend').querySelectorAll('button').forEach((b) => b.onclick = () => { on[b.dataset.k] = !on[b.dataset.k]; b.setAttribute('aria-pressed', on[b.dataset.k]); chart(); });
+    chart();
+    const R = data.recent || [];
+    $('feed').innerHTML = R.length ? R.map((e) => { const [ic, tx, sub] = feedLine(e); return `<li><span class="ic" aria-hidden="true">${ic}</span><span class="tx">${esc(tx)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><time datetime="${new Date(e.t).toISOString()}">${ago(e.t)}</time></li>`; }).join('') : '<li class="empty">No activity yet. It shows up here as soon as someone visits.</li>';
+    const F = data.effects || [];
+    $('fx').innerHTML = F.length ? F.map((r) => `<tr><td>${esc(nice(r.effect))}</td><td>${fmt(r.opens)}</td><td>${fmt(r.copies)}</td><td>${fmt(r.mcp)}</td><td>${fmt(r.saves)}</td><td><span class="pill">${r.opens ? Math.round(r.copies / r.opens * 100) + '%' : '—'}</span></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No effects opened yet.</td></tr>';
+    bars('fws', data.frameworks, (k) => FW[k] || k);
+    bars('mcpCopied', data.mcpCopied, (k) => EDITOR[k] || k);
+    bars('mcpClients', data.mcpClients);
+    bars('searches', data.searches);
+    bars('countries', data.countries);
+    bars('referrers', data.referrers);
+    bars('devices', data.devices, (k) => k === 'mobile' ? 'Mobile' : 'Desktop');
+  }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => data && chart(), 150); });
+  if (token) show(); else $('user').focus();
+})();
 </script>
 </body>
 </html>
