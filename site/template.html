@@ -147,6 +147,7 @@ body:not([data-view=home]) .cats{display:none}
 .about-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--soft)}
 .about-cta a.primary{background:var(--accent);border-color:transparent;color:#fff}
 .mcpsec{padding-top:clamp(40px,6vw,88px);scroll-margin-top:150px}
+#v-mcp .mcpsec{padding-top:clamp(48px,7vw,110px)}
 .cmdrow{align-items:flex-start}
 .cmdrow .btn{background:var(--accent);color:#fff;border-color:transparent;min-height:44px;padding:0 16px}
 .mcp-panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
@@ -462,9 +463,9 @@ header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(
   <section class="grid" id="grid" aria-label="Effects"></section>
 </main>
 
-<section class="mcpsec wrap" id="mcp" aria-labelledby="mcpTitle"></section>
 <section class="faq wrap" id="faq" aria-labelledby="faqTitle"><h2 id="faqTitle">Questions</h2><div class="faq-list"><details><summary>Is Motionverse really free?</summary><p>Yes. Every effect is MIT licensed, so you can use it in personal and client work, change it and ship it without paying or crediting anyone.</p></details><details><summary>Do I need React or a build tool?</summary><p>No. Each effect is one plain JavaScript function. The HTML tab gives you a single paste that works in any site, Webflow and WordPress included. React, Vue, Svelte and Next.js versions are there if you use them.</p></details><details><summary>How do I add effects from my AI editor?</summary><p>Connect the Motionverse MCP server once, then ask in plain words, for example “add the aurora background to my hero”. The MCP page has the setup for Claude Code, Cursor, Codex, Windsurf, VS Code and Gemini CLI.</p></details><details><summary>Will it slow my site down?</summary><p>Each effect is a few kilobytes, pauses when it scrolls out of view, and stops moving for visitors who have turned on reduced motion.</p></details><details><summary>Can I change the colours?</summary><p>Yes. Open any effect to pick a colour, speed and density, and the copied code carries your settings. You can also pass your own colour in code.</p></details><details><summary>How do I request an effect or report a bug?</summary><p>Open an issue on GitHub. Requests with a reference video or link are the easiest to build.</p></details></div></section>
 </div>
+<div id="v-mcp" class="view" hidden><section class="mcpsec page wrap" id="mcp" aria-labelledby="mcpTitle"></section></div>
 <div id="v-about" class="view" hidden></div>
 <div id="v-blog" class="view" hidden></div>
 <footer class="site-foot" id="foot"><div class="foot-bg" id="footBg" aria-hidden="true"></div>

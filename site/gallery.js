@@ -290,7 +290,7 @@ function killArt() { pageKills.forEach(k => { try { k && (k.destroy || k)(); } c
 function showView(v, postSlug) {
   killArt();
   document.body.dataset.view = v;
-  ['home', 'about', 'blog'].forEach(k => { $('v-' + k).hidden = k !== v; });
+  ['home', 'mcp', 'about', 'blog'].forEach(k => { $('v-' + k).hidden = k !== v; });
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'blog') {
     const p = POSTS.find(z => z.slug === postSlug);
@@ -307,7 +307,7 @@ function route() {
   if (h && FX.some(f => f.id === h)) { open(h); return; }
   if ($('sheet').classList.contains('open')) close(true);
   let v = 'home', slug = '';
-  if (h === 'about' || h === 'blog') v = h;
+  if (h === 'mcp' || h === 'about' || h === 'blog') v = h;
   else if (h.startsWith('blog-')) { v = 'blog'; slug = h.slice(5); }
   const changed = v !== curView || v === 'blog';
   curView = v; if (changed) { showView(v, slug); window.scrollTo(0, 0); track('view', { path: h || 'home' }); }
