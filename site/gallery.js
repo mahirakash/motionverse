@@ -268,7 +268,6 @@ $('v-about').innerHTML = `<div class="page wrap">
       <p class="about-bio">Product designer from Bangladesh, working with teams in the US. I build Motionverse in the evenings: ${FX.length} free, open-source backgrounds for any stack, with an MCP server so your AI editor can add them for you.</p>
       <div class="about-cta">
         <a class="primary" href="https://www.linkedin.com/in/mahirakash" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        <a href="https://cal.com/mahirakash/15min" target="_blank" rel="noopener">Book a 15-min call</a>
         ${ME.support ? `<a href="${ME.support}" target="_blank" rel="noopener">Support the project</a>` : ''}
       </div>
     </div>
