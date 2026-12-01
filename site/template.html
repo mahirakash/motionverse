@@ -400,8 +400,9 @@ header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(
 .mx-used{max-width:1080px;margin:18px auto 14px;color:var(--muted)}
 .mx-used summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;font-size:16px;min-height:44px;list-style:none}
 .mx-used summary::-webkit-details-marker{display:none}
-.mx-used summary::after{content:"⌄";margin-left:-4px;transition:transform .2s}
-.mx-used[open] summary::after{transform:rotate(180deg)}
+.mx-used summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:-2px;transition:transform .2s}
+.mx-used[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.mx-used summary:hover{color:var(--ink)}
 .mxlogo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
 .mxlogo svg{width:20px;height:20px}
 .mx-used pre{margin:8px 0 0;font-size:12.5px;white-space:pre-wrap}
@@ -466,6 +467,15 @@ header #favBtn{min-height:44px;border-radius:999px;background:linear-gradient(18
 .about-hero::after{display:none}
 @media(min-width:901px){.about-scene{position:absolute;top:0;bottom:0;right:0;left:28%;min-height:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 42%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 42%)}.about-me{grid-column:1}}
 @media(max-width:900px){.about-scene{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 35%);mask-image:linear-gradient(0deg,transparent 0,#000 35%)}}
+.mx-pill .editor .mono{color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;background:var(--bc,#444);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.35)}
+.editor[data-ed=claude]{--bc:linear-gradient(150deg,#e8957a,#c15f3c)}
+.editor[data-ed=cursor]{--bc:linear-gradient(150deg,#3a3a3a,#0b0b0b)}
+.editor[data-ed=codex]{--bc:linear-gradient(150deg,#8b8cf8,#4b4ee0)}
+.editor[data-ed=windsurf]{--bc:linear-gradient(150deg,#2fd3b5,#0b8f7a)}
+.editor[data-ed=vscode]{--bc:linear-gradient(150deg,#3aa6ff,#0065a9)}
+.editor[data-ed=gemini]{--bc:linear-gradient(135deg,#4f8df7,#9b72f0 55%,#d96570)}
+.mx-pill .editor:not([aria-pressed=true]) .mono{opacity:.8;transition:opacity .2s,transform .2s}
+.mx-pill .editor:hover .mono{opacity:1;transform:translateY(-1px)}
 </style>
 </head>
 <body>
