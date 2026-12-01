@@ -439,6 +439,28 @@ header.solid,body:not([data-view=home]) header{background:color-mix(in srgb,var(
 .site-foot{position:relative;overflow:hidden}
 .site-foot>*:not(.foot-bg){position:relative;z-index:1}
 .foot-bg{position:absolute;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%);pointer-events:none}
+
+/* Apple-style liquid glass header */
+header,header.solid,body:not([data-view=home]) header{background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:12px}
+header .top{position:relative;height:60px!important;padding:0 8px 0 18px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(24,20,26,.42);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(255,255,255,.07),0 12px 34px rgba(0,0,0,.38);transition:background .3s,box-shadow .3s}
+header .top::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 140% at 15% -40%,rgba(255,255,255,.14),transparent 45%),radial-gradient(80% 120% at 90% 140%,rgba(255,56,92,.10),transparent 55%)}
+header.solid .top{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(20,16,22,.62)}
+[data-kk=light] header .top{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.06),0 12px 34px rgba(0,0,0,.10)}
+header .top>*{position:relative}
+.topnav a{min-height:40px;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.topnav a:hover{background:rgba(255,255,255,.06)!important}
+.topnav a[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.06)}
+header .search{height:40px;width:40px}
+header .search .go{width:40px;height:40px}
+header .search:focus-within,header .search.has{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+header .hlink{min-height:40px;padding:8px 14px;border-radius:999px}
+header .hlink:hover{background:rgba(255,255,255,.06)}
+header #favBtn{min-height:44px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.08)}
+.tophero{margin-top:-84px;padding-top:84px}
+@media(max-width:520px){header .top{height:56px!important;padding:0 6px 0 12px}header{padding-top:8px}.topnav a{padding:8px 9px}}
 </style>
 </head>
 <body>
