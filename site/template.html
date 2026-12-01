@@ -515,6 +515,12 @@ article .prose{max-width:none;font-size:18px}
 article .prose h3{font-size:24px;letter-spacing:-.015em}
 article .prose pre{white-space:pre-wrap}
 @media(prefers-reduced-motion:reduce){.post-card{transition:none}}
+.about-hero::before{display:none}
+.about-avatar{margin:0 0 4px;width:clamp(150px,13vw,188px);aspect-ratio:1;border-radius:28px;overflow:hidden;position:relative;
+  background:radial-gradient(90% 80% at 50% 100%,rgba(255,56,92,.55),rgba(255,56,92,.12) 55%,transparent 80%),linear-gradient(160deg,#2a1a22,#14101a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.45)}
+.about-avatar img{position:absolute;left:50%;top:7%;width:112%;transform:translateX(-50%);height:auto;display:block}
+@media(max-width:900px){.about-scene{min-height:300px}.about-avatar{width:132px;margin-top:-90px;z-index:3}}
 </style>
 </head>
 <body>

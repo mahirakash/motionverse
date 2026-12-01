@@ -263,6 +263,7 @@ $('v-blog').innerHTML = `<div class="page wrap"><h1>Blog</h1><p class="lede">Sho
 $('v-about').innerHTML = `<div class="page wrap">
   <section class="about-hero">
     <div class="about-me">
+      <figure class="about-avatar"><img src="${ME.photo}" alt="${ME.name}"></figure>
       <p class="about-kicker">Product designer · Bangladesh</p>
       <h1>Hi, I'm Mahir.</h1>
       <p class="about-bio">Product designer from Bangladesh, working with teams in the US. I build Motionverse in the evenings: ${FX.length} free, open-source backgrounds for any stack, with an MCP server so your AI editor can add them for you.</p>
@@ -271,7 +272,6 @@ $('v-about').innerHTML = `<div class="page wrap">
         ${ME.support ? `<a href="${ME.support}" target="_blank" rel="noopener">Support the project</a>` : ''}
       </div>
     </div>
-    <img class="about-portrait" src="${ME.photo}" alt="${ME.name}">
     <div class="about-scene" data-fx="wind-farm" data-color="#dfe3ea" data-bg="#0d1014" role="img" aria-label="Wind turbines turning over a calm sea"></div>
   </section>
   <section class="psec stats" aria-label="Library in numbers">
