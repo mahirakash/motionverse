@@ -6,6 +6,10 @@ var GREY = { d: '#b3a9ad', l: '#9c9196' }, SPHERES = ['solarFlare', 'eclipse', '
 module.exports = [
   ['blackHole','Black hole','space',1,['#5ee6a8','#0b0f0e'],['#0f9d63','#ffffff'],'Most copied','accretion disk saturn hero','An accretion disk of light streaks spinning around a dark core, with a lensed halo. The hole drifts toward the cursor.'],
   ['spiralGalaxy','Spiral galaxy','space',1,['#9b8cff','#07060f'],['#5b45e0','#ffffff'],'','stars milky way arms','Three-armed spiral of 2,600 stars with differential rotation and a glowing core.'],
+  ['wormholeJourney','Wormhole journey','space',1,['#c9b8ff','#05040a'],['#5b45e0','#ffffff'],'New','black hole tunnel travel universe portal','Fly into a black hole, ride the tunnel through, and come out in another solar system. Click to skip ahead.'],
+  ['galaxyMerger','Galaxy merger','space',1,['#ffd2a8','#07060b'],['#c0602e','#ffffff'],'New','galaxies collision tidal tails','Two spiral galaxies circle each other and pull out long tidal tails before they merge, then it starts again.'],
+  ['barredGalaxy','Barred galaxy','space',1,['#a8c8ff','#05070d'],['#3a63c9','#ffffff'],'New','spiral bar milky way tilt 3d','A barred spiral seen at an angle. Move the cursor up and down to tilt it.'],
+  ['deepField','Deep field','space',1,['#b9a6ff','#040309'],['#5b45e0','#ffffff'],'New','galaxies hubble webb space telescope','Hundreds of distant galaxies drifting toward you, like a deep telescope image. Moves with the cursor.'],
   ['warpSpeed','Warp speed','space',1,['#8fd3ff','#04070d'],['#1f6fb2','#ffffff'],'','starfield hyperspace stars','Stars streak past at light speed. The cursor steers the vanishing point.'],
   ['solarSystem','Solar system','space',1,['#ffc86b','#0d0a05'],['#c27a00','#fffaf2'],'','planets sun orbit','A tilted solar system: six planets on elliptical paths with fading trails, passing in front of and behind the sun.'],
   ['morphCloud','Morph cloud','space',1,['#5ee6a8','#0b0f0e'],['#0f9d63','#ffffff'],'New','3d points shape morph torus cube','A cloud of points that morphs between a sphere, a torus and a cube while it spins. The cursor controls the spin.'],

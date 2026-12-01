@@ -173,6 +173,233 @@ function spiralGalaxy(el, o) {
   });
 }
 
+function wormholeJourney(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, ST = [], DK = [], PL = [], T = 0, L = 22, vx = 0, vy = 0;
+    function build() {
+      ST = []; DK = []; PL = [];
+      var n = Math.round(420 * s.density);
+      for (var i = 0; i < n; i++) ST.push({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random(), b: Math.random() });
+      var m = Math.round(700 * s.density);
+      for (var j = 0; j < m; j++) DK.push({ a: Math.random() * 6.283, r: 1.15 + Math.pow(Math.random(), 2) * 1.6, sp: 0.6 + Math.random() * 0.8 });
+      for (var k = 0; k < 5; k++) PL.push({ r: 0.16 + k * 0.12, a: Math.random() * 6.283, s: 0.5 / (1 + k * 0.6), z: [3, 4.2, 5.5, 3.6, 4.8][k], h: [-40, 70, 150, 20, -110][k] });
+    }
+    function ease(v) { return v * v * (3 - 2 * v); }
+    function stars(cx, cy, speed, dt, lens, R) {
+      var D = Math.max(s.w, s.h);
+      for (var i = 0; i < ST.length; i++) {
+        var p = ST[i]; p.z -= dt * speed; if (p.z <= 0.02) { p.z = 1; p.x = (Math.random() - 0.5) * 2; p.y = (Math.random() - 0.5) * 2; }
+        var X = cx + p.x / p.z * D * 0.25, Y = cy + p.y / p.z * D * 0.25;
+        if (lens) { var dx = X - cx, dy = Y - cy, d = Math.hypot(dx, dy) || 1; if (d < R * 3) { var push = R * R / d * 0.9; X += dx / d * push; Y += dy / d * push; } }
+        var al = Math.min(1, (1 - p.z) * 1.6) * (0.4 + 0.6 * p.b);
+        if (speed > 0.6) {
+          var X0 = cx + p.x / (p.z + dt * speed * 2.5) * D * 0.25, Y0 = cy + p.y / (p.z + dt * speed * 2.5) * D * 0.25;
+          x.strokeStyle = s.col(al, 0.7); x.lineWidth = 1.2; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X, Y); x.stroke();
+        } else { var z = 0.6 + (1 - p.z) * 1.6; x.fillStyle = s.col(al, 0.8); x.fillRect(X, Y, z, z); }
+      }
+    }
+    return {
+      resize: build,
+      frame: function (t, dt) {
+        T += dt; if (T > L) T -= L;
+        if (s.clicks && s.clicks.length) { s.clicks.length = 0; T = T < 7 ? 7 : T < 11.5 ? 11.5 : 0; }
+        var tx = s.mx > -1e3 ? (s.mx - s.w / 2) * 0.08 : 0, ty = s.my > -1e3 ? (s.my - s.h / 2) * 0.08 : 0;
+        vx += (tx - vx) * Math.min(1, dt * 2); vy += (ty - vy) * Math.min(1, dt * 2);
+        var cx = s.w / 2 + vx, cy = s.h / 2 + vy, M = Math.min(s.w, s.h);
+        s.clear();
+        x.globalCompositeOperation = s.blend; x.lineCap = 'round';
+        if (T < 7) {
+          var f = ease(T / 7), R = M * (0.05 + Math.pow(f, 2.2) * 0.9);
+          stars(cx, cy, 0.05 + f * 0.3, dt, true, R);
+          var hg = x.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 3.2);
+          hg.addColorStop(0, s.col(0.55, 0.7)); hg.addColorStop(0.25, s.col(0.18, 0.4)); hg.addColorStop(1, s.col(0));
+          x.fillStyle = hg; x.fillRect(0, 0, s.w, s.h);
+          for (var i = 0; i < DK.length; i++) {
+            var d = DK[i]; d.a += dt * d.sp * (1.6 / d.r) * (1 + f * 2);
+            var rr = R * d.r, ex = Math.cos(d.a) * rr, ey = Math.sin(d.a) * rr * 0.28, front = Math.sin(d.a) > 0;
+            x.strokeStyle = s.col((front ? 0.75 : 0.35) / d.r, 0.85); x.lineWidth = Math.max(1, R * 0.012);
+            var a2 = d.a - 0.08 * d.sp, ex2 = Math.cos(a2) * rr, ey2 = Math.sin(a2) * rr * 0.28;
+            x.beginPath(); x.moveTo(cx + ex2, cy + ey2); x.lineTo(cx + ex, cy + ey); x.stroke();
+          }
+          x.globalCompositeOperation = 'source-over';
+          x.fillStyle = s.light ? '#0b0a0d' : '#000'; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+          x.strokeStyle = s.col(0.9, 0.95); x.lineWidth = Math.max(1, R * 0.03); x.beginPath(); x.arc(cx, cy, R * 1.04, 0, 6.283); x.stroke();
+          if (f > 0.85) { x.fillStyle = 'rgba(0,0,0,' + (f - 0.85) / 0.15 + ')'; x.fillRect(0, 0, s.w, s.h); }
+        } else if (T < 11.5) {
+          var u = (T - 7) / 4.5;
+          x.fillStyle = s.light ? '#0b0a0d' : '#000'; x.fillRect(0, 0, s.w, s.h);
+          x.globalCompositeOperation = 'lighter';
+          for (var k = 0; k < 26; k++) {
+            var z = ((k / 26) - T * 0.9) % 1; if (z < 0) z += 1; z = 0.04 + z * 0.96;
+            var rad = M * 0.09 / z, tw = T * 1.3 + k * 0.4;
+            x.strokeStyle = s.hsl(k * 9 + u * 200, Math.min(1, (1 - z) * 1.4) * 0.38, 10); x.lineWidth = Math.max(0.8, 0.9 / z);
+            x.beginPath(); x.ellipse(cx + Math.sin(tw) * 30 * (1 - z), cy + Math.cos(tw * 0.8) * 20 * (1 - z), rad, rad * 0.92, tw * 0.2, 0, 6.283); x.stroke();
+          }
+          stars(cx, cy, 2.4, dt, false, 0);
+          var core = x.createRadialGradient(cx, cy, 0, cx, cy, M * 0.25);
+          core.addColorStop(0, s.hsl(180, 0.3 + u * 0.7, 30)); core.addColorStop(1, s.hsl(180, 0));
+          x.fillStyle = core; x.fillRect(0, 0, s.w, s.h);
+          if (u > 0.82) { x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,255,255,' + (u - 0.82) / 0.18 + ')'; x.fillRect(0, 0, s.w, s.h); }
+        } else {
+          var v = (T - 11.5) / (L - 11.5), fl = Math.max(0, 1 - v * 6), zoom = 1.25 - ease(Math.min(1, v * 2)) * 0.25;
+          stars(cx, cy, 0.03, dt, false, 0);
+          var sr = M * 0.07 * zoom, sg = x.createRadialGradient(cx, cy, 0, cx, cy, sr * 4);
+          sg.addColorStop(0, s.hsl(180, 1, 40)); sg.addColorStop(0.15, s.hsl(180, 0.7, 25)); sg.addColorStop(0.5, s.hsl(180, 0.06, 10)); sg.addColorStop(1, s.hsl(180, 0));
+          x.fillStyle = sg; x.fillRect(0, 0, s.w, s.h);
+          for (var p = 0; p < PL.length; p++) {
+            var q = PL[p], orx = M * q.r * 1.6 * zoom, ory = orx * 0.32; q.a += dt * q.s;
+            x.strokeStyle = s.col(0.12, 0.5); x.lineWidth = 1; x.beginPath(); x.ellipse(cx, cy, orx, ory, 0, 0, 6.283); x.stroke();
+            var X = cx + Math.cos(q.a) * orx, Y = cy + Math.sin(q.a) * ory, pr = Math.max(2, M * 0.006 * q.z * zoom);
+            x.globalCompositeOperation = 'source-over';
+            if (Math.sin(q.a) < 0 && Math.hypot(X - cx, Y - cy) < sr) continue;
+            var pg = x.createRadialGradient(X - pr * 0.4, Y - pr * 0.4, 0, X, Y, pr);
+            pg.addColorStop(0, s.hsl(q.h + 180, 1, 30)); pg.addColorStop(1, s.hsl(q.h + 180, 0.9, -15));
+            x.fillStyle = pg; x.beginPath(); x.arc(X, Y, pr, 0, 6.283); x.fill();
+            x.globalCompositeOperation = s.blend;
+          }
+          x.globalCompositeOperation = 'source-over';
+          if (fl > 0) { x.fillStyle = 'rgba(255,255,255,' + fl + ')'; x.fillRect(0, 0, s.w, s.h); }
+          if (v > 0.9) { x.fillStyle = 'rgba(0,0,0,' + (v - 0.9) * 10 * (s.light ? 0.3 : 1) + ')'; x.fillRect(0, 0, s.w, s.h); }
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function galaxyMerger(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, G = [], R = 1, T = 0;
+    function make(sign) {
+      var P = [], n = Math.round(1100 * s.density);
+      for (var i = 0; i < n; i++) {
+        var arm = i % 2, k = Math.pow(Math.random(), 0.8), disc = Math.random() < 0.3, j = (Math.random() + Math.random() - 1) * 0.42 * (1.2 - k);
+        P.push({ k: k, a: disc ? Math.random() * 6.283 : arm * 3.1416 + k * 4.2 * sign + j, z: Math.random() });
+      }
+      return { P: P, sign: sign };
+    }
+    function build() { R = Math.min(s.w, s.h) * 0.25; G = [make(1), make(-1)]; }
+    return {
+      resize: build,
+      frame: function (t, dt) {
+        T += dt;
+        var cyc = (T % 46) / 46, sep = R * (2.3 - 1.9 * Math.pow(cyc, 1.6)), orb = T * 0.11 + cyc * 4;
+        var mx = s.mx > -1e3 ? (s.mx - s.w / 2) * 0.03 : 0, my = s.my > -1e3 ? (s.my - s.h / 2) * 0.03 : 0;
+        var C = [[s.w / 2 + Math.cos(orb) * sep + mx, s.h / 2 + Math.sin(orb) * sep * 0.5 + my], [s.w / 2 - Math.cos(orb) * sep + mx, s.h / 2 - Math.sin(orb) * sep * 0.5 + my]];
+        s.clear();
+        x.globalCompositeOperation = s.blend;
+        for (var g = 0; g < 2; g++) {
+          var c = C[g], d = C[1 - g], dx = d[0] - c[0], dy = d[1] - c[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+          var gl = x.createRadialGradient(c[0], c[1], 0, c[0], c[1], R * 0.6);
+          gl.addColorStop(0, g ? s.hsl(160, 0.75, 20) : s.col(0.75, 0.85)); gl.addColorStop(1, s.col(0));
+          x.fillStyle = gl; x.fillRect(c[0] - R, c[1] - R, R * 2, R * 2);
+          var tilt = g ? 0.45 : 0.62, ct = Math.cos(g ? 0.5 : -0.3), sn = Math.sin(g ? 0.5 : -0.3), tid = 0.25 + 1.4 * cyc * cyc;
+          x.fillStyle = g ? s.hsl(160, 0.7, 10) : s.col(0.7, 0.6);
+          var P = G[g].P;
+          for (var i = 0; i < P.length; i++) {
+            var p = P[i]; p.a += dt * 0.5 * (1.2 - p.k * 0.7) * G[g].sign;
+            var r = p.k * R, ex = Math.cos(p.a) * r, ey = Math.sin(p.a) * r * tilt;
+            var px = ex * ct - ey * sn, py = ex * sn + ey * ct;
+            var along = px * ux + py * uy, pull = p.k * p.k * p.k * tid * R;
+            px += ux * pull * Math.sign(along) * 1.3 - uy * pull * 0.6 * G[g].sign; py += uy * pull * Math.sign(along) * 1.3 + ux * pull * 0.6 * G[g].sign;
+            var z = 0.8 + (1 - p.k) * 1.2 * p.z;
+            x.globalAlpha = 0.35 + (1 - p.k) * 0.6;
+            x.fillRect(c[0] + px, c[1] + py, z, z);
+          }
+          x.globalAlpha = 1;
+        }
+        if (cyc > 0.9) { x.fillStyle = s.col((cyc - 0.9) * 4, 0.9); x.beginPath(); x.arc(s.w / 2 + mx, s.h / 2 + my, R * (cyc - 0.9) * 6, 0, 6.283); x.fill(); }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function barredGalaxy(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, P = [], Rm = 1, inc = 0.5, rot = 0;
+    function build() {
+      P = []; Rm = Math.min(s.w, s.h) * 0.48;
+      var n = Math.round(3000 * s.density), rb = 0.28;
+      for (var i = 0; i < n; i++) {
+        var q = Math.random(), u, v;
+        if (q < 0.3) { u = (Math.random() * 2 - 1) * rb; v = (Math.random() + Math.random() - 1) * 0.05; }
+        else {
+          var arm = i % 2, k = rb * 0.6 + Math.pow(Math.random(), 1.1) * (1 - rb * 0.6), disc = q > 0.86, th = disc ? Math.random() * 6.283 : arm * 3.1416 + Math.max(0, k - rb) * 5.2 + (Math.random() + Math.random() - 1) * 0.28;
+          u = Math.cos(th) * k; v = Math.sin(th) * k;
+        }
+        P.push({ u: u, v: v, w: (Math.random() - 0.5) * 0.03, z: Math.random(), k: Math.hypot(u, v) });
+      }
+    }
+    return {
+      resize: build,
+      frame: function (t, dt) {
+        rot += dt * 0.12;
+        var target = s.my > -1e3 ? 0.25 + 0.65 * (s.my / s.h) : 0.45 + 0.12 * Math.sin(t * 0.15);
+        inc += (target - inc) * Math.min(1, dt * 2);
+        var cx = s.w / 2, cy = s.h / 2, cr = Math.cos(rot), sr = Math.sin(rot), ci = Math.cos(inc * 1.4), tl = -0.35, ct = Math.cos(tl), st = Math.sin(tl);
+        s.clear();
+        var g = x.createRadialGradient(cx, cy, 0, cx, cy, Rm * 0.35);
+        g.addColorStop(0, s.col(0.85, 0.9)); g.addColorStop(0.3, s.col(0.3, 0.5)); g.addColorStop(1, s.col(0));
+        x.fillStyle = g; x.fillRect(0, 0, s.w, s.h);
+        x.globalCompositeOperation = s.blend;
+        for (var i = 0; i < P.length; i++) {
+          var p = P[i], u = p.u * cr - p.v * sr, v = p.u * sr + p.v * cr;
+          var X = u * Rm, Y = v * Rm * ci + p.w * Rm, sx = cx + X * ct - Y * st, sy = cy + X * st + Y * ct;
+          var hot = p.k < 0.3 ? 1 : 0, z = 0.7 + (1 - p.k) * 1.3 * p.z;
+          x.fillStyle = p.k > 0.55 && i % 5 === 0 ? s.hsl(-60, 0.55, 12) : s.col(0.3 + (1 - p.k) * 0.6, hot ? 0.9 : 0.4 + p.z * 0.4);
+          x.fillRect(sx, sy, z, z);
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
+function deepField(el, o) {
+  return kkStage(el, o, function (s) {
+    var x = s.x, G = [], S = [], px = 0, py = 0;
+    function gal() {
+      return { x: Math.random(), y: Math.random(), z: 0.15 + Math.random() * 0.85, a: Math.random() * 3.14, e: 0.25 + Math.random() * 0.75,
+        h: (Math.random() - 0.5) * 220, sp: Math.random() < 0.45, rs: (Math.random() - 0.5) * 0.4, ph: Math.random() * 6.283 };
+    }
+    function build() {
+      G = []; S = [];
+      var n = Math.round(90 * s.density); for (var i = 0; i < n; i++) G.push(gal());
+      var m = Math.round(160 * s.density); for (var j = 0; j < m; j++) S.push([Math.random(), Math.random(), Math.random()]);
+      G.sort(function (a, b) { return a.z - b.z; });
+    }
+    return {
+      resize: build,
+      frame: function (t, dt) {
+        var tx = s.mx > -1e3 ? (s.mx / s.w - 0.5) : 0, ty = s.my > -1e3 ? (s.my / s.h - 0.5) : 0;
+        px += (tx - px) * Math.min(1, dt * 2); py += (ty - py) * Math.min(1, dt * 2);
+        s.clear();
+        for (var j = 0; j < S.length; j++) { var q = S[j]; x.fillStyle = s.col(0.2 + 0.5 * q[2] * (0.6 + 0.4 * Math.sin(t * 2 + j)), 0.8); x.fillRect(q[0] * s.w, q[1] * s.h, 1, 1); }
+        x.globalCompositeOperation = s.blend;
+        var D = Math.min(s.w, s.h);
+        for (var i = 0; i < G.length; i++) {
+          var g = G[i];
+          g.z += dt * 0.012; if (g.z > 1.15) { var ng = gal(); ng.z = 0.12; G[i] = ng; continue; }
+          var sc = g.z * g.z, r = D * (0.012 + 0.07 * sc), cx = ((g.x - 0.5) * (0.6 + sc * 1.4) + 0.5 - px * sc * 0.15) * s.w, cy = ((g.y - 0.5) * (0.6 + sc * 1.4) + 0.5 - py * sc * 0.15) * s.h;
+          if (cx < -r * 2 || cy < -r * 2 || cx > s.w + r * 2 || cy > s.h + r * 2) continue;
+          var al = Math.min(1, g.z * 1.6) * Math.min(1, (1.15 - g.z) * 6);
+          x.save(); x.translate(cx, cy); x.rotate(g.a + t * g.rs * 0.1); x.scale(1, g.e);
+          var gr = x.createRadialGradient(0, 0, 0, 0, 0, r);
+          gr.addColorStop(0, s.hsl(g.h, 0.9 * al, 25)); gr.addColorStop(0.25, s.hsl(g.h, 0.35 * al, 5)); gr.addColorStop(1, s.hsl(g.h, 0));
+          x.fillStyle = gr; x.beginPath(); x.arc(0, 0, r, 0, 6.283); x.fill();
+          if (g.sp && r > 6) {
+            x.strokeStyle = s.hsl(g.h, 0.35 * al, 15); x.lineWidth = Math.max(0.6, r * 0.06);
+            for (var a = 0; a < 2; a++) { x.beginPath(); for (var k = 0; k <= 24; k++) { var f = k / 24, th = a * 3.1416 + f * 4 + t * 0.05, rr = r * (0.12 + f * 0.85); if (k) x.lineTo(Math.cos(th) * rr, Math.sin(th) * rr); else x.moveTo(Math.cos(th) * rr, Math.sin(th) * rr); } x.stroke(); }
+          }
+          x.restore();
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
+    };
+  });
+}
+
 function warpSpeed(el, o) {
   return kkStage(el, o, function (s) {
     var x = s.x, S = [], fx = 0, fy = 0;
@@ -2307,11 +2534,11 @@ function pulseMonitor(el, o) {
   });
 }
 
-var effects = {'black-hole': blackHole, 'spiral-galaxy': spiralGalaxy, 'warp-speed': warpSpeed, 'solar-system': solarSystem, 'morph-cloud': morphCloud, 'atom-orbit': atomOrbit, 'meteor-shower': meteorShower, 'spacetime-fabric': spacetimeFabric, 'solar-flare': solarFlare, 'eclipse': eclipse, 'ringed-planet': ringedPlanet, 'gas-giant': gasGiant, 'red-planet': redPlanet, 'ice-planet': icePlanet, 'nebula': nebula, 'pulsar': pulsar, 'binary-stars': binaryStars, 'comet-pass': cometPass, 'moon-closeup': moonCloseup, 'runner': runner, 'endless-runner': endlessRunner, 'highway-road': highwayRoad, 'city-drive': cityDrive, 'train-ride': trainRide, 'motorbike': motorbike, 'bicycle': bicycle, 'flight-path': flightPath, 'hot-air-balloons': hotAirBalloons, 'sailboat': sailboat, 'paper-planes': paperPlanes, 'cherry-blossom': cherryBlossom, 'falling-leaves': fallingLeaves, 'supernova': supernova, 'einstein-ring': einsteinRing, 'gravitational-waves': gravitationalWaves, 'cosmic-web': cosmicWeb, 'quasar': quasar, 'exoplanet-transit': exoplanetTransit, 'word-swarm': wordSwarm, 'wind-field': windField, 'constellation': constellation, 'ink-trail': inkTrail, 'boids-flock': boidsFlock, 'tesla-arcs': teslaArcs, 'aurora': aurora, 'fireflies': fireflies, 'rainfall': rainfall, 'snowfall': snowfall, 'lanterns': lanterns, 'bubbles': bubbles, 'wind-farm': windFarm, 'sunburst': sunburst, 'color-drift': colorDrift, 'lava-lamp': lavaLamp, 'kaleidoscope': kaleidoscope, 'wave-lines': waveLines, 'wire-terrain': wireTerrain, 'vortex-tunnel': vortexTunnel, 'dna-helix': dnaHelix, 'spirograph': spirograph, 'pendulum-wave': pendulumWave, 'dot-field': dotField, 'ripple-grid': rippleGrid, 'spotlight-grid': spotlightGrid, 'digital-rain': digitalRain, 'hex-hive': hexHive, 'tile-wave': tileWave, 'circuit-board': circuitBoard, 'equalizer': equalizer, 'radar-sweep': radarSweep, 'pulse-monitor': pulseMonitor};
+var effects = {'black-hole': blackHole, 'spiral-galaxy': spiralGalaxy, 'wormhole-journey': wormholeJourney, 'galaxy-merger': galaxyMerger, 'barred-galaxy': barredGalaxy, 'deep-field': deepField, 'warp-speed': warpSpeed, 'solar-system': solarSystem, 'morph-cloud': morphCloud, 'atom-orbit': atomOrbit, 'meteor-shower': meteorShower, 'spacetime-fabric': spacetimeFabric, 'solar-flare': solarFlare, 'eclipse': eclipse, 'ringed-planet': ringedPlanet, 'gas-giant': gasGiant, 'red-planet': redPlanet, 'ice-planet': icePlanet, 'nebula': nebula, 'pulsar': pulsar, 'binary-stars': binaryStars, 'comet-pass': cometPass, 'moon-closeup': moonCloseup, 'runner': runner, 'endless-runner': endlessRunner, 'highway-road': highwayRoad, 'city-drive': cityDrive, 'train-ride': trainRide, 'motorbike': motorbike, 'bicycle': bicycle, 'flight-path': flightPath, 'hot-air-balloons': hotAirBalloons, 'sailboat': sailboat, 'paper-planes': paperPlanes, 'cherry-blossom': cherryBlossom, 'falling-leaves': fallingLeaves, 'supernova': supernova, 'einstein-ring': einsteinRing, 'gravitational-waves': gravitationalWaves, 'cosmic-web': cosmicWeb, 'quasar': quasar, 'exoplanet-transit': exoplanetTransit, 'word-swarm': wordSwarm, 'wind-field': windField, 'constellation': constellation, 'ink-trail': inkTrail, 'boids-flock': boidsFlock, 'tesla-arcs': teslaArcs, 'aurora': aurora, 'fireflies': fireflies, 'rainfall': rainfall, 'snowfall': snowfall, 'lanterns': lanterns, 'bubbles': bubbles, 'wind-farm': windFarm, 'sunburst': sunburst, 'color-drift': colorDrift, 'lava-lamp': lavaLamp, 'kaleidoscope': kaleidoscope, 'wave-lines': waveLines, 'wire-terrain': wireTerrain, 'vortex-tunnel': vortexTunnel, 'dna-helix': dnaHelix, 'spirograph': spirograph, 'pendulum-wave': pendulumWave, 'dot-field': dotField, 'ripple-grid': rippleGrid, 'spotlight-grid': spotlightGrid, 'digital-rain': digitalRain, 'hex-hive': hexHive, 'tile-wave': tileWave, 'circuit-board': circuitBoard, 'equalizer': equalizer, 'radar-sweep': radarSweep, 'pulse-monitor': pulseMonitor};
 function mount(el, effect, options) {
   var fn = effects[effect] || effects[String(effect).replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); })];
   if (!fn) throw new Error('Motionverse: unknown effect "' + effect + '"');
   return fn(el, options || {});
 }
 
-export { kkStage, mount, effects, blackHole, spiralGalaxy, warpSpeed, solarSystem, morphCloud, atomOrbit, meteorShower, spacetimeFabric, solarFlare, eclipse, ringedPlanet, gasGiant, redPlanet, icePlanet, nebula, pulsar, binaryStars, cometPass, moonCloseup, runner, endlessRunner, highwayRoad, cityDrive, trainRide, motorbike, bicycle, flightPath, hotAirBalloons, sailboat, paperPlanes, cherryBlossom, fallingLeaves, supernova, einsteinRing, gravitationalWaves, cosmicWeb, quasar, exoplanetTransit, wordSwarm, windField, constellation, inkTrail, boidsFlock, teslaArcs, aurora, fireflies, rainfall, snowfall, lanterns, bubbles, windFarm, sunburst, colorDrift, lavaLamp, kaleidoscope, waveLines, wireTerrain, vortexTunnel, dnaHelix, spirograph, pendulumWave, dotField, rippleGrid, spotlightGrid, digitalRain, hexHive, tileWave, circuitBoard, equalizer, radarSweep, pulseMonitor };
+export { kkStage, mount, effects, blackHole, spiralGalaxy, wormholeJourney, galaxyMerger, barredGalaxy, deepField, warpSpeed, solarSystem, morphCloud, atomOrbit, meteorShower, spacetimeFabric, solarFlare, eclipse, ringedPlanet, gasGiant, redPlanet, icePlanet, nebula, pulsar, binaryStars, cometPass, moonCloseup, runner, endlessRunner, highwayRoad, cityDrive, trainRide, motorbike, bicycle, flightPath, hotAirBalloons, sailboat, paperPlanes, cherryBlossom, fallingLeaves, supernova, einsteinRing, gravitationalWaves, cosmicWeb, quasar, exoplanetTransit, wordSwarm, windField, constellation, inkTrail, boidsFlock, teslaArcs, aurora, fireflies, rainfall, snowfall, lanterns, bubbles, windFarm, sunburst, colorDrift, lavaLamp, kaleidoscope, waveLines, wireTerrain, vortexTunnel, dnaHelix, spirograph, pendulumWave, dotField, rippleGrid, spotlightGrid, digitalRain, hexHive, tileWave, circuitBoard, equalizer, radarSweep, pulseMonitor };

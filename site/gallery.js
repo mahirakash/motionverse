@@ -311,7 +311,7 @@ function route() {
   else if (h.startsWith('blog-')) { v = 'blog'; slug = h.slice(5); }
   const changed = v !== curView || v === 'blog';
   curView = v; if (changed) { showView(v, slug); window.scrollTo(0, 0); track('view', { path: h || 'home' }); }
-  if (v === 'home' && h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  if (v === 'home' && h) { const el = document.getElementById(h); if (el) { el.scrollIntoView({ behavior: 'smooth' }); if (h === 'browse' || h === 'faq') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } } }
 }
 
 /* ---------- thank-you card ---------- */
@@ -335,6 +335,9 @@ document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-press
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '300px' }); io.observe(el); } else go(); })();
 const hdr = $('hdr'); const onScroll = () => hdr.classList.toggle('solid', scrollY > 24); addEventListener('scroll', onScroll, { passive: true }); onScroll();
 $('q').addEventListener('input', () => $('searchBox').classList.toggle('has', !!$('q').value));
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+if (location.hash === '#browse' || location.hash === '#faq') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+window.scrollTo(0, 0);
 render(); document.body.dataset.view = 'home'; mountHeroBg(); route(); track('view', { path: location.hash.slice(1) || 'home' });
 window.__KK = { FX, snip: (id, fw, m) => { const f = FX.find(z => z.id === id); const o = Object.assign({ speed: 1, density: 1 }, f[m || 'dark'], f.text ? { text: 'HELLO' } : {}); return kkSnippet(f, CORE, f.run.toString(), o, fw, KK_PKG); }, setMode };
 }
